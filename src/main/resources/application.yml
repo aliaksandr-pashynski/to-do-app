@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: to-do-app
+
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/to-do-app"
+    driver-class-name: "org.postgresql.Driver"
+    username: "postgres"
+    password: "123"
