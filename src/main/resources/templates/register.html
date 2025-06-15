@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+</head>
+<body>
+<form method="post" th:action="@{/register}" th:object="${userData}">
+    <div>
+        <label for="email-input">Email:</label>
+        <input id="email-input" placeholder="Please, enter your email" required th:field="*{email}" type="email">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}">
+            <span th:errors="*{email}"></span>
+        </div>
+    </div>
+    <div>
+        <label for="password-input">Password:</label>
+        <input id="password-input" placeholder="Please, enter your password" required th:field="*{password}"
+               type="password">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
+            <span th:errors="*{password}"></span>
+        </div>
+    </div>
+    <div>
+        <label for="confirm-password">Confirm password:</label>
+        <input id="confirm-password" placeholder="Please, repeat your password" required th:field="*{confirmPassword}"
+               type="password">
+        <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordMatch')}">
+            <span th:errors="*{passwordMatch}"></span>
+        </div>
+    </div>
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
