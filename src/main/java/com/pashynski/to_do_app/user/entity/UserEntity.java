@@ -32,6 +32,6 @@ public class UserEntity {
     private Boolean isEnabled;
 
     @OneToOne
-    @JoinColumn(name = "role_id")
+    @JoinColumn(name = "role_id", nullable = false)
     private RoleEntity role;
 }
