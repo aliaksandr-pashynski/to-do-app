@@ -3,33 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
 </head>
 <body>
-<form method="post" th:action="@{/register}" th:object="${userData}">
-    <div>
-        <label for="email-input">Email:</label>
-        <input id="email-input" placeholder="Please, enter your email" required th:field="*{email}" type="email">
-        <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}">
-            <span th:errors="*{email}"></span>
+<div class="container min-vh-100 d-flex align-items-center">
+    <div class="row justify-content-center align-items-center w-100">
+        <div class="card w-50 shadow">
+            <div class="card-header">
+                <h3 class="text-left">Registration form</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" th:action="@{/register}" th:object="${userData}">
+                    <div class="mb-3">
+                        <label class="form-label" for="email-input">Email address</label>
+                        <input aria-describedby="emailHelp" class="form-control" id="email-input" required
+                               th:field="*{email}" type="text">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password-input">Password</label>
+                        <input class="form-control" id="password-input" required
+                               th:field="*{password}" type="password">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
+                            <span th:errors="*{password}"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="confirm-password">Confirm password</label>
+                        <input class="form-control" id="confirm-password" required th:field="*{confirmPassword}"
+                               type="password">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordMatch')}">
+                            <span th:errors="*{passwordMatch}"></span>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" type="submit">Submit</button>
+                    </div>
+                </form>
+            </div>
         </div>
+
     </div>
-    <div>
-        <label for="password-input">Password:</label>
-        <input id="password-input" placeholder="Please, enter your password" required th:field="*{password}"
-               type="password">
-        <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
-            <span th:errors="*{password}"></span>
-        </div>
-    </div>
-    <div>
-        <label for="confirm-password">Confirm password:</label>
-        <input id="confirm-password" placeholder="Please, repeat your password" required th:field="*{confirmPassword}"
-               type="password">
-        <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordMatch')}">
-            <span th:errors="*{passwordMatch}"></span>
-        </div>
-    </div>
-    <button type="submit">Save</button>
-</form>
+</div>
 </body>
 </html>

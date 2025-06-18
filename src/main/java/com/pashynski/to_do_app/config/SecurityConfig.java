@@ -31,7 +31,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(
                         authorize -> authorize
-                                .requestMatchers("/register", "/details").permitAll()
+                                .requestMatchers("/register", "/details", "/css/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .securityContext(httpSecuritySecurityContextConfigurer ->
