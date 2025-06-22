@@ -11,15 +11,15 @@ import lombok.Data;
 public class UserRegisterRequest {
     @Email
     @NotBlank
-    String email;
+    private String email;
 
     @NotBlank
     @Size(min = 5, max = 20, message = "Password length should be between 5 and 20 characters")
-    String password;
-
+    private String password;
+    
     @NotBlank
     @Size(min = 5, max = 20, message = "Password length should be between 5 and 20 characters")
-    String confirmPassword;
+    private String confirmPassword;
 
     @AssertTrue(message = "Passwords must match")
     public boolean isPasswordMatch() {
