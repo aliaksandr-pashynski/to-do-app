@@ -51,6 +51,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         UserEntity userEntity = userRepository.findByEmail(username);
+        if (userEntity == null) {
+            throw new UsernameNotFoundException("User not found");
+        }
         return new User(
                 userEntity.getEmail(),
                 userEntity.getPassword(),
