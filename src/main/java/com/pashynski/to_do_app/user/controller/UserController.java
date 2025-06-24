@@ -61,6 +61,12 @@ public class UserController {
         return "login";
     }
 
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "welcome";
+    }
+
     @PostMapping("/login")
     public String loginForm(
             @Valid @ModelAttribute UserLoginRequest loginRequest,
