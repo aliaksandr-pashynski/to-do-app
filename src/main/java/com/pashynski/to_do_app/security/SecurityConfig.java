@@ -12,6 +12,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 
@@ -32,15 +33,15 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, SecurityContextRepository repository) throws Exception {
         http
-                //    .csrf(AbstractHttpConfigurer::disable)
                 .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(
                         authorize -> authorize
-                                .requestMatchers("/login", "/register", "/details", "/css/**").permitAll()
+                                .requestMatchers("/login", "/register", "/details", "/css/**", "welcome").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .securityContext(httpSecuritySecurityContextConfigurer ->
                         httpSecuritySecurityContextConfigurer.securityContextRepository(repository))
+                .exceptionHandling(h -> h.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
                 .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation().migrateSession()
