@@ -50,6 +50,7 @@ public class UserController {
         if (bindingResult.hasErrors()) {
             return "register";
         }
+        //todo redirect to login
         UserSaveDto userSaveDto = new UserSaveDto(userData.getEmail(), userData.getPassword(), true, "app_user");
         UserDto saved = userService.save(userSaveDto);
         redirectAttributes.addFlashAttribute("userData", saved);

@@ -1,0 +1,11 @@
+package com.pashynski.to_do_app.task.model;
+
+import java.util.Date;
+
+public record TaskDto(
+        String name,
+        String description,
+        Date createdAt,
+        Date updatedAt
+) {
+}
