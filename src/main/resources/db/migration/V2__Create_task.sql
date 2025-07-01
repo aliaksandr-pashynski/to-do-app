@@ -1,0 +1,13 @@
+CREATE SEQUENCE task_id_seq;
+
+CREATE TABLE tasks (
+    id INTEGER PRIMARY KEY DEFAULT nextval('task_id_seq'),
+    name TEXT NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    user_id INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+ALTER SEQUENCE task_id_seq OWNED BY tasks.id;

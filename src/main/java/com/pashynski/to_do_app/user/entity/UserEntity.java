@@ -1,12 +1,14 @@
 package com.pashynski.to_do_app.user.entity;
 
 import com.pashynski.to_do_app.role.entity.RoleEntity;
+import com.pashynski.to_do_app.task.entity.TaskEntity;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigInteger;
 import java.util.Date;
+import java.util.List;
 
 @Data
 @Entity
@@ -34,4 +36,7 @@ public class UserEntity {
     @OneToOne
     @JoinColumn(name = "role_id", nullable = false)
     private RoleEntity role;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<TaskEntity> tasks;
 }
