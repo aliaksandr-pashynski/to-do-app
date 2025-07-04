@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Today tasks</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <p class="navbar-brand">Todo App</p>
+    </div>
+</nav>
+<div class="container">
+    <table class="table table-striped" th:if="${not #lists.isEmpty(tasksData)}">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Created at</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="task : ${tasksData}">
+            <td th:text="${task.name}"></td>
+            <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <!-- Show empty state message if no tasks -->
+    <div class="alert alert-info mt-4 text-center" th:if="${#lists.isEmpty(tasksData)}">
+        <h4>You don't have any tasks yet!</h4>
+        <p>Get started by creating your first task.</p>
+        <a class="btn btn-primary" th:href="@{/task/create}">
+            Create New Task
+        </a>
+    </div>
+</div>
+<footer class="bg-light py-4 mt-5 fixed-bottom">
+    <div class="container text-center">
+        <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>
