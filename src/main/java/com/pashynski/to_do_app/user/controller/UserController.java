@@ -1,6 +1,5 @@
 package com.pashynski.to_do_app.user.controller;
 
-import com.pashynski.to_do_app.user.model.UserDto;
 import com.pashynski.to_do_app.user.model.UserSaveDto;
 import com.pashynski.to_do_app.user.request.UserLoginRequest;
 import com.pashynski.to_do_app.user.request.UserRegisterRequest;
@@ -24,7 +23,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequiredArgsConstructor
@@ -44,24 +42,20 @@ public class UserController {
     @PostMapping("/register")
     public String registerUserForm(
             @Valid @ModelAttribute("userData") UserRegisterRequest userData,
-            BindingResult bindingResult,
-            RedirectAttributes redirectAttributes
+            BindingResult bindingResult
     ) {
         if (bindingResult.hasErrors()) {
             return "register";
         }
-        //todo redirect to login
         UserSaveDto userSaveDto = new UserSaveDto(userData.getEmail(), userData.getPassword(), true, "app_user");
-        UserDto saved = userService.save(userSaveDto);
-        redirectAttributes.addFlashAttribute("userData", saved);
-        return "redirect:/details";
+        userService.save(userSaveDto);
+        return "redirect:/login";
     }
 
     @GetMapping("/login")
     public String loginPage(@ModelAttribute UserLoginRequest loginRequest) {
         return "login";
     }
-
 
     @GetMapping("/welcome")
     public String welcome() {
@@ -88,7 +82,7 @@ public class UserController {
             bindingResult.rejectValue("password", "error.email", "Invalid email or password");
             return "login";
         }
-        return "redirect:/details";
+        return "redirect:/task/list";
     }
 
     @GetMapping("/details")
