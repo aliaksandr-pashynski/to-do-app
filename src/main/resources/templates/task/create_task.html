@@ -4,12 +4,30 @@
     <meta charset="UTF-8">
     <meta content="ie=edge" http-equiv="X-UA-Compatible">
     <title>Create task</title>
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" th:href="@{/welcome}">Todo App</a>
+        <span class="navbar-brand">Todo App</span>
+        <div class="nav-item dropdown">
+            <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
+               role="button">
+                <img class="rounded-circle me-2" height="32" th:src="@{/public/img/default-profile-img.png}" width="32">
+                <span th:text="${#authentication.principal.username}"></span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li>
+                    <form method="post" th:action="@{/logout}">
+                        <button class="dropdown-item" type="submit">Sign out</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
     </div>
 </nav>
 <div class="container">
@@ -35,5 +53,6 @@
         </p>
     </div>
 </footer>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
