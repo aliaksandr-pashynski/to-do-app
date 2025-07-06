@@ -36,18 +36,25 @@ public class SecurityConfig {
                 .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(
                         authorize -> authorize
-                                .requestMatchers("/login", "/register", "/details", "/css/**", "welcome").permitAll()
+                                .requestMatchers("/public/**", "/login", "/register", "welcome").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .securityContext(httpSecuritySecurityContextConfigurer ->
                         httpSecuritySecurityContextConfigurer.securityContextRepository(repository))
-                .exceptionHandling(h -> h.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login")))
+                .exceptionHandling(h -> h.authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/welcome")))
                 .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                         .sessionFixation().migrateSession()
                         .maximumSessions(1)
                         .maxSessionsPreventsLogin(false)
+                ).logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/welcome")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .permitAll()
                 );
+        ;
         return http.build();
     }
 
