@@ -21,23 +21,20 @@
                 <h3 class="text-left">Login</h3>
             </div>
             <div class="card-body">
-                <form method="post" th:action="@{/login}" th:object="${userLoginRequest}">
+                <form method="post" th:action="@{/login}">
                     <div class="mb-3">
                         <label class="form-label" for="email-input">Email</label>
-                        <input class="form-control" id="email-input"
-                               th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
-                               th:field="*{email}" type="text">
-                        <div class="invalid-feedback" th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></div>
+                        <input class="form-control" id="email-input" name="email" type="text">
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="password-input">Password</label>
                         <input class="form-control"
                                id="password-input"
-                               th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
-                               th:field="*{password}" type="password">
-                        <div class="invalid-feedback"
-                             th:if="${#fields.hasErrors('password')}">
-                            <span th:errors="*{password}"></span>
+                               name="password"
+                               th:classappend="${param.error != null} ? 'is-invalid' : ''"
+                               type="password">
+                        <div class="invalid-feedback" th:if="${param.error}">
+                            <span>Invalid username or password</span>
                         </div>
                     </div>
                     <div class="d-grid gap-2">
