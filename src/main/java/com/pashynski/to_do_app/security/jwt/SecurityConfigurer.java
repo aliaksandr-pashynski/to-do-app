@@ -1,4 +1,4 @@
-package com.pashynski.to_do_app.security;
+package com.pashynski.to_do_app.security.jwt;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,6 +16,8 @@ import org.springframework.stereotype.Component;
 public class SecurityConfigurer extends AbstractHttpConfigurer<SecurityConfigurer, HttpSecurity> {
     private final CookieAuthenticationConverter cookieConverter;
 
+    private final CookieDetailsService cookieDetailsService;
+
     @Override
     public void configure(HttpSecurity builder) {
         AuthenticationManager authenticationManager = builder.getSharedObject(AuthenticationManager.class);
@@ -27,7 +29,7 @@ public class SecurityConfigurer extends AbstractHttpConfigurer<SecurityConfigure
         builder.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         PreAuthenticatedAuthenticationProvider authenticationProvider = new PreAuthenticatedAuthenticationProvider();
-        authenticationProvider.setPreAuthenticatedUserDetailsService(new CookieDetailsService());
+        authenticationProvider.setPreAuthenticatedUserDetailsService(cookieDetailsService);
         builder.authenticationProvider(authenticationProvider);
     }
 }
