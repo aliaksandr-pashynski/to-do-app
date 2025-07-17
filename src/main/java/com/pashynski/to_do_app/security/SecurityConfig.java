@@ -1,9 +1,6 @@
 package com.pashynski.to_do_app.security;
 
-import com.pashynski.to_do_app.security.jwt.JwtTokenDeserializer;
-import com.pashynski.to_do_app.security.jwt.JwtTokenFactory;
-import com.pashynski.to_do_app.security.jwt.JwtTokenSerializer;
-import com.pashynski.to_do_app.security.jwt.TokenCookieAuthenticationStrategy;
+import com.pashynski.to_do_app.security.jwt.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,7 +15,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
-import org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
@@ -51,7 +47,8 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(
             HttpSecurity http,
             JwtTokenSerializer tokenSerializer,
-            SecurityConfigurer securityConfigurer
+            SecurityConfigurer securityConfigurer,
+            DeactivateTokenLogoutHandler logoutHandler
     ) throws Exception {
         return http
                 .formLogin(
@@ -62,10 +59,10 @@ public class SecurityConfig {
                                 .defaultSuccessUrl("/task/list", true)
                                 .failureUrl("/login?error")
                 )
-                .csrf(csrf -> csrf
-                        .csrfTokenRepository(new CookieCsrfTokenRepository())
+                .csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository())
                         .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
-                )
+                        .sessionAuthenticationStrategy((authentication, request, response) -> {
+                        }))
                 .authorizeHttpRequests(
                         authorize -> authorize
                                 .requestMatchers("/public/**", "/login", "/register", "/welcome").permitAll()
@@ -78,10 +75,9 @@ public class SecurityConfig {
                         .addSessionAuthenticationStrategy(new TokenCookieAuthenticationStrategy(new JwtTokenFactory(),
                                 tokenSerializer))
                 ).logout(configurer -> configurer
-                        .addLogoutHandler(new CookieClearingLogoutHandler("auth-token"))
-                        .logoutUrl("/logout")
+                        .addLogoutHandler(logoutHandler)
+                        .deleteCookies("auth-token")
                         .logoutSuccessUrl("/welcome")
-                        .permitAll()
                 )
                 .with(securityConfigurer, Customizer.withDefaults())
                 .build();
