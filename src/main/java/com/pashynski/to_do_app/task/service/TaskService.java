@@ -30,9 +30,18 @@ public class TaskService {
         TaskEntity taskEntity = new TaskEntity()
                 .setName(createTaskRequest.getName())
                 .setDescription(createTaskRequest.getDescription())
+                .setPriority(createTaskRequest.getTaskPriority())
+                .setStatus(createTaskRequest.getTaskStatus())
                 .setUser(userEntity);
         TaskEntity saved = taskRepository.saveAndFlush(taskEntity);
-        return new TaskDto(saved.getName(), saved.getDescription(), saved.getCreatedAt(), saved.getUpdatedAt());
+        return new TaskDto(
+                saved.getName(),
+                saved.getDescription(),
+                saved.getCreatedAt(),
+                saved.getUpdatedAt(),
+                saved.getStatus().name(),
+                saved.getPriority().name()
+        );
     }
 
     public List<TaskDto> getAllTasks(UserDetails userDetails) {
@@ -40,7 +49,14 @@ public class TaskService {
         List<TaskEntity> taskEntities = taskRepository.findAllByUser(userEntity);
         return taskEntities
                 .stream()
-                .map(e -> new TaskDto(e.getName(), e.getDescription(), e.getCreatedAt(), e.getUpdatedAt()))
+                .map(e -> new TaskDto(
+                        e.getName(),
+                        e.getDescription(),
+                        e.getCreatedAt(),
+                        e.getUpdatedAt(),
+                        e.getStatus().name(),
+                        e.getPriority().name()
+                ))
                 .collect(toList());
     }
 }

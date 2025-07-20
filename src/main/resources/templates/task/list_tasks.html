@@ -36,12 +36,16 @@
         <tr>
             <th>Name</th>
             <th>Created at</th>
+            <th>Status</th>
+            <th>Priority</th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="task : ${tasksData}">
             <td th:text="${task.name}"></td>
             <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
+            <td th:text="${task.status}"></td>
+            <td th:text="${task.priority}"></td>
         </tr>
         </tbody>
     </table>

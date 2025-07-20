@@ -4,7 +4,11 @@ import com.pashynski.to_do_app.user.entity.UserEntity;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcType;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.dialect.PostgreSQLEnumJdbcType;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigInteger;
 import java.util.Date;
@@ -32,8 +36,17 @@ public class TaskEntity {
     @Column(name = "updated_at")
     private Date updatedAt;
 
-
     @ManyToOne
     @JoinColumn(name = "user_id")
     private UserEntity user;
+
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
+    @Column(nullable = false)
+    private TaskStatus status = TaskStatus.not_started;
+
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @JdbcType(PostgreSQLEnumJdbcType.class)
+    @Column(nullable = false)
+    private TaskPriority priority = TaskPriority.medium;
 }

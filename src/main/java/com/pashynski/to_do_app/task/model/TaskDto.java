@@ -6,6 +6,8 @@ public record TaskDto(
         String name,
         String description,
         Date createdAt,
-        Date updatedAt
+        Date updatedAt,
+        String status,
+        String priority
 ) {
 }
