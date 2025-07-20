@@ -58,6 +58,15 @@
         </a>
     </div>
 </div>
+<nav aria-label="Page navigation for tasks">
+    <ul class="pagination">
+        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+        <li class="page-item" th:each="pageNum : ${#numbers.sequence(0, tasksData.totalPages - 1)}">
+            <a class="page-link" href="#" th:text="${pageNum + 1}"></a>
+        </li>
+        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+    </ul>
+</nav>
 <footer class="bg-light py-4 mt-5 fixed-bottom">
     <div class="container text-center">
         <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>

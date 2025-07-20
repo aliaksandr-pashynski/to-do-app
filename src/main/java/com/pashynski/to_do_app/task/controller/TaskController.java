@@ -5,6 +5,8 @@ import com.pashynski.to_do_app.task.request.CreateTaskRequest;
 import com.pashynski.to_do_app.task.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -13,8 +15,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
@@ -42,10 +43,12 @@ public class TaskController {
 
     @GetMapping("/task/list")
     public String listTasks(
+            @RequestParam(value = "page", defaultValue = "1") int page,
             Model model,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
-        List<TaskDto> tasksData = taskService.getAllTasks(userDetails);
+        Pageable pageable = Pageable.ofSize(10).withPage(page);
+        Page<TaskDto> tasksData = taskService.getAllTasks(userDetails, pageable);
         model.addAttribute("tasksData", tasksData);
         return "task/list_tasks";
     }

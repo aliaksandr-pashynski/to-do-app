@@ -7,6 +7,8 @@ import com.pashynski.to_do_app.task.request.CreateTaskRequest;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,5 +60,19 @@ public class TaskService {
                         e.getPriority().name()
                 ))
                 .collect(toList());
+    }
+
+    public Page<TaskDto> getAllTasks(UserDetails userDetails, Pageable pageable) {
+        UserEntity userEntity = userRepository.findByEmail(userDetails.getUsername());
+        Page<TaskEntity> taskEntities = taskRepository.findAllByUser(userEntity, pageable);
+        return taskEntities
+                .map(e -> new TaskDto(
+                        e.getName(),
+                        e.getDescription(),
+                        e.getCreatedAt(),
+                        e.getUpdatedAt(),
+                        e.getStatus().name(),
+                        e.getPriority().name()
+                ));
     }
 }
