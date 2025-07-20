@@ -44,6 +44,23 @@
             <label class="form-label" for="descriptionInput">Description</label>
             <textarea class="form-control" id="descriptionInput" th:field="*{description}"></textarea>
         </div>
+        <div class="w-50 mb-3">
+            <select class="form-select" th:field="*{taskPriority}">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+            </select>
+        </div>
+        <div class="w-50 mb-3">
+            <select class="form-select" th:field="*{taskStatus}">
+                <option value="not_started">Not started</option>
+                <option value="in_progress">In progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="completed">Completed</option>
+                <option value="archived">Archived</option>
+            </select>
+        </div>
         <button class="btn btn-primary" type="submit">Submit</button>
     </form>
 </div>
