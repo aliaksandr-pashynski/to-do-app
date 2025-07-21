@@ -69,18 +69,15 @@
                     <a class="page-link" th:href="@{/task/list(page=${tasksData.number})}">Previous</a>
                 </li>
 
-                <!--                <th:block th:with="-->
-                <!--                    startPage = ${Math.max(0, tasksData.number - 2)},-->
-                <!--                    endPage = ${Math.min(tasksData.totalPages - 1, tasksData.number + 2)}">-->
+                <th:block th:with="
+                           startPage = ${T(java.lang.Math).max(1, tasksData.number - 1)},
+                           endPage = ${T(java.lang.Math).min(tasksData.totalPages, startPage + 4)}">
 
-
-                <!--                </th:block>-->
-
-                <li class="page-item" th:classappend="${pageNum == tasksData.number + 1} ? 'active'"
-                    th:each="pageNum : ${#numbers.sequence(1, tasksData.totalPages)}">
-                    <a class="page-link" th:href="@{/task/list(page=${pageNum})}" th:text="${pageNum}"></a>
-                </li>
-
+                    <li class="page-item" th:classappend="${pageNum == tasksData.number + 1} ? 'active'"
+                        th:each="pageNum : ${#numbers.sequence(startPage, endPage)}">
+                        <a class="page-link" th:href="@{/task/list(page=${pageNum})}" th:text="${pageNum}"></a>
+                    </li>
+                </th:block>
 
                 <li class="page-item" th:classappend="${tasksData.last} ? 'disabled'">
                     <a class="page-link" th:href="@{/task/list(page=${tasksData.number + 2})}">Next</a>
