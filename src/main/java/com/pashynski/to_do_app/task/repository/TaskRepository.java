@@ -8,12 +8,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
-import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
-
-    List<TaskEntity> findAllByUser(UserEntity user);
 
     Page<TaskEntity> findAllByUser(UserEntity user, Pageable pageable);
 }

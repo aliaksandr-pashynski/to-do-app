@@ -13,10 +13,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
-import static java.util.stream.Collectors.toList;
-
 
 @Service
 @Transactional
@@ -44,22 +40,6 @@ public class TaskService {
                 saved.getStatus().name(),
                 saved.getPriority().name()
         );
-    }
-
-    public List<TaskDto> getAllTasks(UserDetails userDetails) {
-        UserEntity userEntity = userRepository.findByEmail(userDetails.getUsername());
-        List<TaskEntity> taskEntities = taskRepository.findAllByUser(userEntity);
-        return taskEntities
-                .stream()
-                .map(e -> new TaskDto(
-                        e.getName(),
-                        e.getDescription(),
-                        e.getCreatedAt(),
-                        e.getUpdatedAt(),
-                        e.getStatus().name(),
-                        e.getPriority().name()
-                ))
-                .collect(toList());
     }
 
     public Page<TaskDto> getAllTasks(UserDetails userDetails, Pageable pageable) {
