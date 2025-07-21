@@ -58,14 +58,21 @@
         </a>
     </div>
 </div>
-<nav aria-label="Page navigation for tasks">
-    <ul class="pagination">
-        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-        <li class="page-item" th:each="pageNum : ${#numbers.sequence(0, tasksData.totalPages - 1)}">
-            <a class="page-link" href="#" th:text="${pageNum + 1}"></a>
-        </li>
-        <li class="page-item"><a class="page-link" href="#">Next</a></li>
-    </ul>
+<nav aria-label="Page navigation for tasks" th:if="${tasksData.totalPages > 1}">
+    <div class="container text-center">
+        <ul class="pagination">
+            <li class="page-item" th:classappend="${tasksData.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/task/list(page=${tasksData.number})}">Previous</a>
+            </li>
+            <li class="page-item" th:classappend="${pageNum == tasksData.number + 1} ? 'active'"
+                th:each="pageNum : ${#numbers.sequence(1, tasksData.totalPages)}">
+                <a class="page-link" th:href="@{/task/list(page=${pageNum})}" th:text="${pageNum}"></a>
+            </li>
+            <li class="page-item" th:classappend="${tasksData.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/task/list(page=${tasksData.number + 2})}">Next</a>
+            </li>
+        </ul>
+    </div>
 </nav>
 <footer class="bg-light py-4 mt-5 fixed-bottom">
     <div class="container text-center">

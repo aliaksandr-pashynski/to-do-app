@@ -47,7 +47,7 @@ public class TaskController {
             Model model,
             @AuthenticationPrincipal UserDetails userDetails
     ) {
-        Pageable pageable = Pageable.ofSize(10).withPage(page);
+        Pageable pageable = Pageable.ofSize(5).withPage(page - 1);
         Page<TaskDto> tasksData = taskService.getAllTasks(userDetails, pageable);
         model.addAttribute("tasksData", tasksData);
         return "task/list_tasks";
