@@ -7,63 +7,92 @@
     <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <span class="navbar-brand">Todo App</span>
-        <div class="nav-item dropdown">
-            <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
-               role="button">
-                <img class="rounded-circle me-2" height="32" th:src="@{/public/img/default-profile-img.png}" width="32">
-                <span th:text="${#authentication.principal.username}"></span>
-            </a>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Profile</a></li>
-                <li>
-                    <hr class="dropdown-divider">
+<div class="min-vh-100 d-flex flex-column">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Todo App</span>
+            <div class="nav-item dropdown">
+                <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
+                   role="button">
+                    <img class="rounded-circle me-2" height="32" th:src="@{/public/img/default-profile-img.png}"
+                         width="32">
+                    <span th:text="${#authentication.principal.username}"></span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Profile</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="post" th:action="@{/logout}">
+                            <button class="dropdown-item" type="submit">Sign out</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="flex-grow-1">
+        <div class="container">
+            <table class="table table-striped" th:if="${tasksData.numberOfElements > 0}">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Created at</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="task : ${tasksData}">
+                    <td th:text="${task.name}"></td>
+                    <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${task.status}"></td>
+                    <td th:text="${task.priority}"></td>
+                </tr>
+                </tbody>
+            </table>
+            <!-- Show empty state message if no tasks -->
+            <div class="alert alert-info mt-4 text-center" th:if="${tasksData.numberOfElements == 0}">
+                <h4>You don't have any tasks yet!</h4>
+                <p>Get started by creating your first task.</p>
+                <a class="btn btn-primary" th:href="@{/task/create}">
+                    Create New Task
+                </a>
+            </div>
+        </div>
+    </div>
+    <nav aria-label="Page navigation for tasks" th:if="${tasksData.totalPages > 1}">
+        <div class="d-flex justify-content-center">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${tasksData.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/task/list(page=${tasksData.number})}">Previous</a>
                 </li>
-                <li>
-                    <form method="post" th:action="@{/logout}">
-                        <button class="dropdown-item" type="submit">Sign out</button>
-                    </form>
+
+                <th:block th:with="
+                           startPage = ${T(java.lang.Math).max(1, tasksData.number - 1)},
+                           endPage = ${T(java.lang.Math).min(tasksData.totalPages, startPage + 4)}">
+
+                    <li class="page-item" th:classappend="${pageNum == tasksData.number + 1} ? 'active'"
+                        th:each="pageNum : ${#numbers.sequence(startPage, endPage)}">
+                        <a class="page-link" th:href="@{/task/list(page=${pageNum})}" th:text="${pageNum}"></a>
+                    </li>
+                </th:block>
+
+                <li class="page-item" th:classappend="${tasksData.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/task/list(page=${tasksData.number + 2})}">Next</a>
                 </li>
             </ul>
         </div>
-    </div>
-</nav>
-<div class="container">
-    <table class="table table-striped" th:if="${not #lists.isEmpty(tasksData)}">
-        <thead>
-        <tr>
-            <th>Name</th>
-            <th>Created at</th>
-            <th>Status</th>
-            <th>Priority</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="task : ${tasksData}">
-            <td th:text="${task.name}"></td>
-            <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
-            <td th:text="${task.status}"></td>
-            <td th:text="${task.priority}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <!-- Show empty state message if no tasks -->
-    <div class="alert alert-info mt-4 text-center" th:if="${#lists.isEmpty(tasksData)}">
-        <h4>You don't have any tasks yet!</h4>
-        <p>Get started by creating your first task.</p>
-        <a class="btn btn-primary" th:href="@{/task/create}">
-            Create New Task
-        </a>
-    </div>
+    </nav>
+    <footer class="bg-light py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr
+                Pashynski</a>
+            </p>
+        </div>
+    </footer>
 </div>
-<footer class="bg-light py-4 mt-5 fixed-bottom">
-    <div class="container text-center">
-        <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>
-        </p>
-    </div>
-</footer>
 <script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
