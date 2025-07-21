@@ -34,7 +34,7 @@
     </nav>
     <div class="flex-grow-1">
         <div class="container">
-            <table class="table table-striped" th:if="${not #lists.isEmpty(tasksData)}">
+            <table class="table table-striped" th:if="${tasksData.numberOfElements > 0}">
                 <thead>
                 <tr>
                     <th>Name</th>
@@ -53,7 +53,7 @@
                 </tbody>
             </table>
             <!-- Show empty state message if no tasks -->
-            <div class="alert alert-info mt-4 text-center" th:if="${#lists.isEmpty(tasksData)}">
+            <div class="alert alert-info mt-4 text-center" th:if="${tasksData.numberOfElements == 0}">
                 <h4>You don't have any tasks yet!</h4>
                 <p>Get started by creating your first task.</p>
                 <a class="btn btn-primary" th:href="@{/task/create}">
