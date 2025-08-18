@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:17-alpine:///test
+    username: postgres
+    password: postgres
