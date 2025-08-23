@@ -16,6 +16,7 @@ public class CookieDetailsService implements AuthenticationUserDetailsService<Pr
                 jwtToken.subject(),
                 token.getCredentials().toString(),
                 AuthorityUtils.createAuthorityList(jwtToken.authorities()),
+                ((JwtToken) token.getPrincipal()).userId(),
                 jwtToken
         );
     }

@@ -2,13 +2,13 @@ package com.pashynski.to_do_app.user.service;
 
 import com.pashynski.to_do_app.role.entity.RoleEntity;
 import com.pashynski.to_do_app.role.repository.RoleRepository;
+import com.pashynski.to_do_app.security.jwt.AppUser;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.model.UserDto;
 import com.pashynski.to_do_app.user.model.UserSaveDto;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.authority.AuthorityUtils;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -54,10 +54,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         if (userEntity == null) {
             throw new UsernameNotFoundException("User not found");
         }
-        return new User(
+        return new AppUser(
                 userEntity.getEmail(),
                 userEntity.getPassword(),
-                AuthorityUtils.createAuthorityList(userEntity.getRole().getName())
+                AuthorityUtils.createAuthorityList(userEntity.getRole().getName()),
+                userEntity.getId()
         );
     }
 }

@@ -24,6 +24,7 @@ public class JwtTokenFactory implements Function<Authentication, JwtToken> {
         Instant now = Instant.now();
         return new JwtToken(
                 UUID.randomUUID().toString(),
+                ((AppUser) authentication.getPrincipal()).getUserId(),
                 authentication.getName(),
                 authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList(),
                 now,

@@ -1,0 +1,68 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Profile</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Todo App</span>
+            <div class="nav-item dropdown">
+                <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
+                   role="button">
+                    <img class="rounded-circle me-2" height="32"
+                         th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
+                         th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
+                         width="32">
+                    <span th:text="${#authentication.principal.username}"></span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" th:href="@{/user/profile}">Profile</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="post" th:action="@{/logout}">
+                            <button class="dropdown-item" type="submit">Sign out</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="flex-grow-1">
+        <div class="container">
+            <h2>Profile image</h2>
+            <img alt="profile image"
+                 class="rounded"
+                 height="200"
+                 th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
+                 th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
+                 width="200">
+            <div class="mb-3">
+                <form enctype="multipart/form-data" method="POST" th:action="@{/upload/profile}">
+                    <div class="w-50 mb-3 mt-3">
+                        <input class="form-control" name="file" type="file" accept="image/jpeg, image/png" id="formFile" required>
+                        <div class="mt-2">
+                            <button class="btn btn-primary" type="submit">Upload</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </form>
+        </div>
+    </div>
+    <footer class="bg-light py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr
+                Pashynski</a>
+            </p>
+        </div>
+    </footer>
+</div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>

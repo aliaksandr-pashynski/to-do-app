@@ -25,6 +25,11 @@ public class UserController {
         return "register";
     }
 
+    @GetMapping("/user/profile")
+    public String profilePage() {
+        return "user/profile";
+    }
+
     @PostMapping("/register")
     public String registerUserForm(
             @Valid @ModelAttribute("userData") UserRegisterRequest userData,
