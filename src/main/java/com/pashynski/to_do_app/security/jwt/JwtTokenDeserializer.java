@@ -5,6 +5,7 @@ import com.nimbusds.jose.crypto.MACVerifier;
 import com.nimbusds.jwt.JWTClaimsSet;
 import com.nimbusds.jwt.SignedJWT;
 
+import java.math.BigInteger;
 import java.util.function.Function;
 
 public class JwtTokenDeserializer implements Function<String, JwtToken> {
@@ -24,6 +25,7 @@ public class JwtTokenDeserializer implements Function<String, JwtToken> {
                 JWTClaimsSet claimsSet = signedJWT.getJWTClaimsSet();
                 return new JwtToken(
                         claimsSet.getJWTID(),
+                        BigInteger.valueOf(claimsSet.getLongClaim("userId")),
                         claimsSet.getSubject(),
                         claimsSet.getStringListClaim("authorities"),
                         claimsSet.getIssueTime().toInstant(),

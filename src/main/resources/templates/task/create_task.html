@@ -13,11 +13,15 @@
         <div class="nav-item dropdown">
             <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
                role="button">
-                <img class="rounded-circle me-2" height="32" th:src="@{/public/img/default-profile-img.png}" width="32">
+                <img class="rounded-circle me-2" height="32"
+                     th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
+                     th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
+                     width="32"
+                >
                 <span th:text="${#authentication.principal.username}"></span>
             </a>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><a class="dropdown-item" th:href="@{/user/profile}">Profile</a></li>
                 <li>
                     <hr class="dropdown-divider">
                 </li>

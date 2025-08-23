@@ -26,6 +26,7 @@ public class JwtTokenSerializer implements Function<JwtToken, String> {
                     .jwtID(jwtToken.id())
                     .subject(jwtToken.subject())
                     .claim("authorities", jwtToken.authorities())
+                    .claim("userId", jwtToken.userId())
                     .issueTime(Date.from(jwtToken.createdAt()))
                     .expirationTime(Date.from(jwtToken.expiresAt()))
                     .build();
