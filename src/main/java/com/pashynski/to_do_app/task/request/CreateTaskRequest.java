@@ -5,6 +5,8 @@ import com.pashynski.to_do_app.task.entity.TaskStatus;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 public class CreateTaskRequest {
     @NotBlank
@@ -15,4 +17,6 @@ public class CreateTaskRequest {
     private TaskPriority taskPriority;
 
     private TaskStatus taskStatus;
+
+    private LocalDate dueDate;
 }

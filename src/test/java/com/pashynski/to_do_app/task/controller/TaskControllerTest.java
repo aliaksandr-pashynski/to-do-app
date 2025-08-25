@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.task.controller;
 
+import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.task.model.TaskDto;
 import com.pashynski.to_do_app.task.service.TaskService;
 import org.junit.jupiter.api.Test;
@@ -8,12 +9,12 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import java.time.Instant;
 import java.util.Collections;
 import java.util.Date;
 
@@ -39,11 +40,12 @@ class TaskControllerTest {
                 new Date(),
                 new Date(),
                 "done",
-                "high"
+                "high",
+                Instant.now()
         );
         Page<TaskDto> page = new PageImpl<>(Collections.singletonList(taskDto));
 
-        when(taskService.getAllTasks(any(UserDetails.class), any(Pageable.class))).thenReturn(page);
+        when(taskService.getAllTasks(any(UserWithToken.class), any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(MockMvcRequestBuilders.get("/task/list"))
                 .andExpect(status().isOk())
