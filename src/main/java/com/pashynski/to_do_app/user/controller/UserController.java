@@ -1,12 +1,12 @@
 package com.pashynski.to_do_app.user.controller;
 
+import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.user.model.UserSaveDto;
 import com.pashynski.to_do_app.user.request.UserRegisterRequest;
 import com.pashynski.to_do_app.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -54,7 +54,7 @@ public class UserController {
     }
 
     @GetMapping("/details")
-    public String details(@AuthenticationPrincipal UserDetails userDetails, Model model) {
+    public String details(@AuthenticationPrincipal UserWithToken userDetails, Model model) {
         model.addAttribute("userData", userDetails.getUsername());
         return "details";
     }

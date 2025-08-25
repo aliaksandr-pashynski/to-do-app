@@ -36,7 +36,18 @@
     </nav>
     <div class="flex-grow-1">
         <div class="container">
-            <h2>Profile image</h2>
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/today}">Today tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/list}">All tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/create}">Create task</a>
+                </li>
+            </ul>
+            <h3 class="mt-4">Profile image</h3>
             <img alt="profile image"
                  class="rounded"
                  height="200"

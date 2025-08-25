@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.task.model;
 
+import java.time.Instant;
 import java.util.Date;
 
 public record TaskDto(
@@ -8,6 +9,7 @@ public record TaskDto(
         Date createdAt,
         Date updatedAt,
         String status,
-        String priority
+        String priority,
+        Instant dueDate
 ) {
 }

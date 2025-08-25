@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta content="ie=edge" http-equiv="X-UA-Compatible">
-    <title>Today tasks</title>
+    <title>All tasks</title>
     <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
 </head>
 <body>
@@ -36,6 +36,17 @@
     </nav>
     <div class="flex-grow-1">
         <div class="container">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/today}">Today tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active" th:href="@{/task/list}">All tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/create}">Create task</a>
+                </li>
+            </ul>
             <table class="table table-striped" th:if="${tasksData.numberOfElements > 0}">
                 <thead>
                 <tr>

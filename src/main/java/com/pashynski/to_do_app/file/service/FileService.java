@@ -3,7 +3,7 @@ package com.pashynski.to_do_app.file.service;
 import com.pashynski.to_do_app.file.entity.FileEntity;
 import com.pashynski.to_do_app.file.model.FileDto;
 import com.pashynski.to_do_app.file.repository.FileRepository;
-import com.pashynski.to_do_app.security.jwt.AppUser;
+import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ public class FileService {
 
     private final UserRepository userRepository;
 
-    public FileDto saveFile(MultipartFile file, AppUser user) throws IOException {
+    public FileDto saveFile(MultipartFile file, UserWithToken user) throws IOException {
         UserEntity userEntity = userRepository.findById(user.getUserId()).orElse(null);
         FileEntity fileEntity = new FileEntity()
                 .setName(file.getOriginalFilename())

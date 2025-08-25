@@ -1,0 +1,80 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Today tasks</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <span class="navbar-brand">Todo App</span>
+            <div class="nav-item dropdown">
+                <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
+                   role="button">
+                    <img class="rounded-circle me-2" height="32"
+                         th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
+                         th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
+                         width="32">
+                    <span th:text="${#authentication.principal.username}"></span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" th:href="@{/user/profile}">Profile</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="post" th:action="@{/logout}">
+                            <button class="dropdown-item" type="submit">Sign out</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="flex-grow-1">
+        <div class="container">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a aria-current="page" class="nav-link active" th:href="@{/task/today}">Today tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/list}">All tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/task/create}">Create task</a>
+                </li>
+            </ul>
+            <table class="table table-striped">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Created at</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="task : ${tasksData}">
+                    <td th:text="${task.name}"></td>
+                    <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
+                    <td th:text="${task.status}"></td>
+                    <td th:text="${task.priority}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <footer class="bg-light py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr
+                Pashynski</a>
+            </p>
+        </div>
+    </footer>
+</div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

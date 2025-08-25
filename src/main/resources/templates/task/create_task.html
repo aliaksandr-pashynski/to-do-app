@@ -35,6 +35,17 @@
     </div>
 </nav>
 <div class="container">
+    <ul class="nav nav-tabs">
+        <li class="nav-item">
+            <a class="nav-link" th:href="@{/task/today}">Today tasks</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" th:href="@{/task/list}">All tasks</a>
+        </li>
+        <li class="nav-item">
+            <a aria-current="page" class="nav-link active" th:href="@{/task/create}">Create task</a>
+        </li>
+    </ul>
     <form method="post" th:action="@{/task/create}" th:object="${taskData}">
         <div class="w-50 mb-3 mt-3">
             <label class="form-label" for="nameInput">Title</label>
@@ -49,7 +60,8 @@
             <textarea class="form-control" id="descriptionInput" th:field="*{description}"></textarea>
         </div>
         <div class="w-50 mb-3">
-            <select class="form-select" th:field="*{taskPriority}">
+            <label class="form-label" for="prioritySelect">Priority</label>
+            <select class="form-select" id="prioritySelect" th:field="*{taskPriority}">
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
                 <option value="high">High</option>
@@ -57,13 +69,21 @@
             </select>
         </div>
         <div class="w-50 mb-3">
-            <select class="form-select" th:field="*{taskStatus}">
+            <label class="form-label" for="statusSelect">Status</label>
+            <select class="form-select" id="statusSelect" th:field="*{taskStatus}">
                 <option value="not_started">Not started</option>
                 <option value="in_progress">In progress</option>
                 <option value="blocked">Blocked</option>
                 <option value="completed">Completed</option>
                 <option value="archived">Archived</option>
             </select>
+        </div>
+        <div class="w-50 mb-3">
+            <label class="form-label" for="dueDateInput">Due date</label>
+            <input class="form-control" id="dueDateInput"
+                   th:classappend="${#fields.hasErrors('dueDate')} ? 'is-invalid' : ''"
+                   th:field="*{dueDate}"
+                   type="date">
         </div>
         <button class="btn btn-primary" type="submit">Submit</button>
     </form>

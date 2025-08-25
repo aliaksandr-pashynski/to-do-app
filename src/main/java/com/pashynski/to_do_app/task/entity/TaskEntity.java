@@ -11,6 +11,7 @@ import org.hibernate.dialect.PostgreSQLEnumJdbcType;
 import org.hibernate.type.SqlTypes;
 
 import java.math.BigInteger;
+import java.time.Instant;
 import java.util.Date;
 
 @Data
@@ -49,4 +50,7 @@ public class TaskEntity {
     @JdbcType(PostgreSQLEnumJdbcType.class)
     @Column(nullable = false)
     private TaskPriority priority = TaskPriority.medium;
+
+    @Column(name = "due_date")
+    private Instant dueDate;
 }

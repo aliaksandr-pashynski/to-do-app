@@ -2,7 +2,7 @@ package com.pashynski.to_do_app.file.controller;
 
 import com.pashynski.to_do_app.file.model.FileDto;
 import com.pashynski.to_do_app.file.service.FileService;
-import com.pashynski.to_do_app.security.jwt.AppUser;
+import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -28,7 +28,7 @@ public class FileController {
     @PostMapping("/upload/profile")
     public String uploadProfileImage(
             @RequestParam("file") MultipartFile file,
-            @AuthenticationPrincipal AppUser user
+            @AuthenticationPrincipal UserWithToken user
     ) throws IOException {
         fileService.saveFile(file, user);
         //todo handle errors
