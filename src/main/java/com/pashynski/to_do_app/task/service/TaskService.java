@@ -3,6 +3,7 @@ package com.pashynski.to_do_app.task.service;
 import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.task.entity.TaskEntity;
 import com.pashynski.to_do_app.task.model.TaskDto;
+import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.task.repository.TaskRepository;
 import com.pashynski.to_do_app.task.request.CreateTaskRequest;
 import com.pashynski.to_do_app.user.entity.UserEntity;
@@ -16,7 +17,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
 import java.util.List;
-import java.util.Optional;
 
 
 @Service
@@ -50,22 +50,22 @@ public class TaskService {
         );
     }
 
-    public Page<TaskDto> getAllTasks(UserWithToken userDetails, Pageable pageable) {
-        Optional<UserEntity> userEntity = userRepository.findById(userDetails.getUserId());
-        if (userEntity.isPresent()) {
-            Page<TaskEntity> taskEntities = taskRepository.findAllByUser(userEntity.get(), pageable);
-            return taskEntities
-                    .map(e -> new TaskDto(
-                            e.getName(),
-                            e.getDescription(),
-                            e.getCreatedAt(),
-                            e.getUpdatedAt(),
-                            e.getStatus().name(),
-                            e.getPriority().name(),
-                            e.getDueDate()
-                    ));
-        }
-        return Page.empty();
+    public Page<TaskDto> getAllTasks(
+            UserWithToken userDetails,
+            TaskFilters taskFilters,
+            Pageable pageable
+    ) {
+        Page<TaskEntity> taskEntities = taskRepository.findAllByUser(userDetails.getUserId(), taskFilters, pageable);
+        return taskEntities
+                .map(e -> new TaskDto(
+                        e.getName(),
+                        e.getDescription(),
+                        e.getCreatedAt(),
+                        e.getUpdatedAt(),
+                        e.getStatus().name(),
+                        e.getPriority().name(),
+                        e.getDueDate()
+                ));
     }
 
     public List<TaskDto> getTodayTasks(UserWithToken userDetails) {

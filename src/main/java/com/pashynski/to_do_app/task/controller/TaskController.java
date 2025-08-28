@@ -2,6 +2,7 @@ package com.pashynski.to_do_app.task.controller;
 
 import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.task.model.TaskDto;
+import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.task.request.CreateTaskRequest;
 import com.pashynski.to_do_app.task.service.TaskService;
 import jakarta.validation.Valid;
@@ -46,11 +47,12 @@ public class TaskController {
     @GetMapping("/task/list")
     public String listTasks(
             @RequestParam(value = "page", defaultValue = "1") int page,
+            @ModelAttribute TaskFilters taskFilters,
             Model model,
             @AuthenticationPrincipal UserWithToken userDetails
     ) {
         Pageable pageable = Pageable.ofSize(15).withPage(page - 1);
-        Page<TaskDto> tasksData = taskService.getAllTasks(userDetails, pageable);
+        Page<TaskDto> tasksData = taskService.getAllTasks(userDetails, taskFilters, pageable);
         model.addAttribute("tasksData", tasksData);
         return "task/list_tasks";
     }

@@ -5,6 +5,7 @@ import com.pashynski.to_do_app.role.repository.RoleRepository;
 import com.pashynski.to_do_app.task.entity.TaskEntity;
 import com.pashynski.to_do_app.task.entity.TaskPriority;
 import com.pashynski.to_do_app.task.entity.TaskStatus;
+import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import org.assertj.core.api.Assertions;
@@ -14,6 +15,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+
+import java.math.BigInteger;
 
 @DataJpaTest
 public class TaskRepositoryTest {
@@ -50,7 +53,7 @@ public class TaskRepositoryTest {
     @Test
     public void test() {
         UserEntity user = userRepository.findByEmail("test@gmail.com");
-        Page<TaskEntity> tasksPage = taskRepository.findAllByUser(user, Pageable.ofSize(10));
+        Page<TaskEntity> tasksPage = taskRepository.findAllByUser(BigInteger.valueOf(1), new TaskFilters(null, null), Pageable.ofSize(10));
         Assertions.assertThat(tasksPage.getTotalElements()).isEqualTo(1);
     }
 }
