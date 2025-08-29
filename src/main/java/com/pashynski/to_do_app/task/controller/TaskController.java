@@ -13,11 +13,9 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+import java.math.BigInteger;
 import java.util.List;
 
 @Controller
@@ -62,5 +60,16 @@ public class TaskController {
         List<TaskDto> tasksData = taskService.getTodayTasks(userDetails);
         model.addAttribute("tasksData", tasksData);
         return "task/today_tasks";
+    }
+
+    @GetMapping("/task/view/{taskId}")
+    public String viewTask(
+            Model model,
+            @AuthenticationPrincipal UserWithToken userDetails,
+            @PathVariable(name = "taskId") BigInteger taskId
+    ) {
+        TaskDto task = taskService.getTaskById(userDetails, taskId);
+        model.addAttribute("task", task);
+        return "task/view_task";
     }
 }

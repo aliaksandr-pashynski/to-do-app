@@ -15,6 +15,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigInteger;
 import java.time.ZoneId;
 import java.util.List;
 
@@ -40,6 +41,7 @@ public class TaskService {
                         createTaskRequest.getDueDate().atStartOfDay(ZoneId.of("UTC")).toInstant() : null);
         TaskEntity saved = taskRepository.saveAndFlush(taskEntity);
         return new TaskDto(
+                saved.getId(),
                 saved.getName(),
                 saved.getDescription(),
                 saved.getCreatedAt(),
@@ -58,6 +60,7 @@ public class TaskService {
         Page<TaskEntity> taskEntities = taskRepository.findAllByUser(userDetails.getUserId(), taskFilters, pageable);
         return taskEntities
                 .map(e -> new TaskDto(
+                        e.getId(),
                         e.getName(),
                         e.getDescription(),
                         e.getCreatedAt(),
@@ -72,6 +75,7 @@ public class TaskService {
         List<TaskEntity> taskEntities = taskRepository.findTasksForToday(userDetails.getUserId());
         return taskEntities.stream()
                 .map(e -> new TaskDto(
+                        e.getId(),
                         e.getName(),
                         e.getDescription(),
                         e.getCreatedAt(),
@@ -80,5 +84,19 @@ public class TaskService {
                         e.getPriority().name(),
                         e.getDueDate()
                 )).toList();
+    }
+
+    public TaskDto getTaskById(UserWithToken userDetails, BigInteger taskId) {
+        TaskEntity taskEntity = taskRepository.findByTaskIdAndUserId(userDetails.getUserId(), taskId);
+        return new TaskDto(
+                taskEntity.getId(),
+                taskEntity.getName(),
+                taskEntity.getDescription(),
+                taskEntity.getCreatedAt(),
+                taskEntity.getUpdatedAt(),
+                taskEntity.getStatus().name(),
+                taskEntity.getPriority().name(),
+                taskEntity.getDueDate()
+        );
     }
 }
