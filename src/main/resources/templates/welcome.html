@@ -8,30 +8,22 @@
     <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/public/css/style.css}">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar_unauthorized}"></div>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <span class="navbar-brand">Todo App</span>
-    </div>
-</nav>
-
-<section class="flex-grow-1 d-flex align-items-center">
-    <div class="container text-center">
-        <h1 class="display-4">Organize Your Life</h1>
-        <p class="lead">A simple, powerful todo application to keep track of your tasks</p>
-        <div class="mt-4">
-            <a class="btn btn-primary btn-lg me-2" th:href="@{/register}">Get Started</a>
-            <a class="btn btn-outline-secondary btn-lg" th:href="@{/login}">Login</a>
+    <section class="flex-grow-1 d-flex align-items-center">
+        <div class="container text-center">
+            <h1 class="display-4">Organize Your Life</h1>
+            <p class="lead">A simple, powerful todo application to keep track of your tasks</p>
+            <div class="mt-4">
+                <a class="btn btn-primary btn-lg me-2" th:href="@{/register}">Get Started</a>
+                <a class="btn btn-outline-secondary btn-lg" th:href="@{/login}">Login</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<footer class="bg-light py-4 mt-5 fixed-bottom">
-    <div class="container text-center">
-        <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>
-        </p>
-    </div>
-</footer>
+    <div th:replace="~{/fragments/footer}"></div>
+</div>
 </body>
 </html>

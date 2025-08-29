@@ -7,56 +7,48 @@
     <link rel="stylesheet" th:href="@{/public/css/style.css}">
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar_unauthorized}"></div>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <span class="navbar-brand">Todo App</span>
-    </div>
-</nav>
-
-<section class="flex-grow-1 d-flex align-items-center">
-    <div class="row justify-content-center align-items-center w-100">
-        <div class="card w-50 shadow">
-            <div class="card-header">
-                <h3 class="text-left">Registration form</h3>
-            </div>
-            <div class="card-body">
-                <form method="post" th:action="@{/register}" th:object="${userData}">
-                    <div class="mb-3">
-                        <label class="form-label" for="email-input">Email address</label>
-                        <input aria-describedby="emailHelp" class="form-control" id="email-input" required
-                               th:field="*{email}" type="text">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="password-input">Password</label>
-                        <input class="form-control" id="password-input" required
-                               th:field="*{password}" type="password">
-                        <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
-                            <span th:errors="*{password}"></span>
+    <section class="flex-grow-1 d-flex align-items-center">
+        <div class="row justify-content-center align-items-center w-100">
+            <div class="card w-50 shadow">
+                <div class="card-header">
+                    <h3 class="text-left">Registration form</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/register}" th:object="${userData}">
+                        <div class="mb-3">
+                            <label class="form-label" for="email-input">Email address</label>
+                            <input aria-describedby="emailHelp" class="form-control" id="email-input" required
+                                   th:field="*{email}" type="text">
                         </div>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="confirm-password">Confirm password</label>
-                        <input class="form-control" id="confirm-password" required th:field="*{confirmPassword}"
-                               type="password">
-                        <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordMatch')}">
-                            <span th:errors="*{passwordMatch}"></span>
+                        <div class="mb-3">
+                            <label class="form-label" for="password-input">Password</label>
+                            <input class="form-control" id="password-input" required
+                                   th:field="*{password}" type="password">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}">
+                                <span th:errors="*{password}"></span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="d-grid gap-2">
-                        <button class="btn btn-primary" type="submit">Submit</button>
-                    </div>
-                </form>
+                        <div class="mb-3">
+                            <label class="form-label" for="confirm-password">Confirm password</label>
+                            <input class="form-control" id="confirm-password" required th:field="*{confirmPassword}"
+                                   type="password">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordMatch')}">
+                                <span th:errors="*{passwordMatch}"></span>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" type="submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-</section>
-<footer class="bg-light py-4 mt-5 fixed-bottom">
-    <div class="container text-center">
-        <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>
-        </p>
-    </div>
-</footer>
+    </section>
+    <div th:replace="~{/fragments/footer}"></div>
+</div>
 </body>
 </html>
