@@ -30,4 +30,14 @@ public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
             AND user_id = :userId
             """, nativeQuery = true)
     List<TaskEntity> findTasksForToday(BigInteger userId);
+
+
+    @Query(
+            """
+                    SELECT t FROM TaskEntity t
+                    WHERE t.user.id = :userId
+                    AND t.id = :taskId
+                    """
+    )
+    TaskEntity findByTaskIdAndUserId(BigInteger userId, BigInteger taskId);
 }

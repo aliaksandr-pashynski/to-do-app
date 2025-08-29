@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Task details</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/style.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar}"></div>
+    <div class="flex-grow-1">
+        <div class="container">
+            <div th:replace="~{fragments/menu_tabs :: menu_tabs('')}"></div>
+            <h3 class="mt-2">Task details:</h3>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Name</div>
+            <div th:text="${task.name}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Description</div>
+            <div th:text="${task.description}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Created at</div>
+            <div th:text="${#dates.format(task.createdAt, 'dd/MMM/yyyy HH:mm')}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Updated at</div>
+            <div th:text="${#dates.format(task.updatedAt, 'dd/MMM/yyyy HH:mm')}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Status</div>
+            <div th:text="${task.status}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Priority</div>
+            <div th:text="${task.priority}"></div>
+            <hr class="me-4 ms-4">
+            <div class="fw-bolder">Due date</div>
+            <div th:text="${#dates.format(task.dueDate, 'dd/MMM/yyyy')}"></div>
+            <hr class="me-4 ms-4">
+            <a class="btn btn-primary" th:href="@{/task/edit/{id}(id=${task.id})}">Edit</a>
+            <a class="btn btn-danger" th:href="@{/task/delete/{id}(id=${task.id})}">Delete</a>
+        </div>
+    </div>
+    <div th:replace="~{/fragments/footer}"></div>
+</div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
