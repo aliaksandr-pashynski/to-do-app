@@ -8,93 +8,57 @@
     <link rel="stylesheet" th:href="@{/public/css/style.css}">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <span class="navbar-brand">Todo App</span>
-        <div class="nav-item dropdown">
-            <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#"
-               role="button">
-                <img class="rounded-circle me-2" height="32"
-                     th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
-                     th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
-                     width="32"
-                >
-                <span th:text="${#authentication.principal.username}"></span>
-            </a>
-            <ul class="dropdown-menu">
-                <li><a class="dropdown-item" th:href="@{/user/profile}">Profile</a></li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li>
-                    <form method="post" th:action="@{/logout}">
-                        <button class="dropdown-item" type="submit">Sign out</button>
-                    </form>
-                </li>
-            </ul>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar}"></div>
+    <div class="flex-grow-1">
+        <div class="container">
+            <div th:replace="~{fragments/menu_tabs :: menu_tabs('create_task')}"></div>
+
+            <form method="post" th:action="@{/task/create}" th:object="${taskData}">
+                <div class="w-50 mb-3 mt-3">
+                    <label class="form-label" for="nameInput">Title</label>
+                    <input aria-describedby="emailHelp"
+                           class="form-control" id="nameInput"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                           th:field="*{name}" type="text">
+                    <div class="invalid-feedback" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="descriptionInput">Description</label>
+                    <textarea class="form-control" id="descriptionInput" th:field="*{description}"></textarea>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="prioritySelect">Priority</label>
+                    <select class="form-select" id="prioritySelect" th:field="*{taskPriority}">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="statusSelect">Status</label>
+                    <select class="form-select" id="statusSelect" th:field="*{taskStatus}">
+                        <option value="not_started">Not started</option>
+                        <option value="in_progress">In progress</option>
+                        <option value="blocked">Blocked</option>
+                        <option value="completed">Completed</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="dueDateInput">Due date</label>
+                    <input class="form-control" id="dueDateInput"
+                           th:classappend="${#fields.hasErrors('dueDate')} ? 'is-invalid' : ''"
+                           th:field="*{dueDate}"
+                           type="date">
+                </div>
+                <button class="btn btn-primary" type="submit">Submit</button>
+            </form>
         </div>
     </div>
-</nav>
-<div class="container">
-    <ul class="fw-bolder nav nav-tabs">
-        <li class="nav-item">
-            <a class="nav-link" th:href="@{/task/today}">Today tasks</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" th:href="@{/task/list}">All tasks</a>
-        </li>
-        <li class="nav-item">
-            <a aria-current="page" class="nav-link active" th:href="@{/task/create}">Create task</a>
-        </li>
-    </ul>
-    <form method="post" th:action="@{/task/create}" th:object="${taskData}">
-        <div class="w-50 mb-3 mt-3">
-            <label class="form-label" for="nameInput">Title</label>
-            <input aria-describedby="emailHelp"
-                   class="form-control" id="nameInput"
-                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
-                   th:field="*{name}" type="text">
-            <div class="invalid-feedback" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
-        </div>
-        <div class="w-50 mb-3">
-            <label class="form-label" for="descriptionInput">Description</label>
-            <textarea class="form-control" id="descriptionInput" th:field="*{description}"></textarea>
-        </div>
-        <div class="w-50 mb-3">
-            <label class="form-label" for="prioritySelect">Priority</label>
-            <select class="form-select" id="prioritySelect" th:field="*{taskPriority}">
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-                <option value="critical">Critical</option>
-            </select>
-        </div>
-        <div class="w-50 mb-3">
-            <label class="form-label" for="statusSelect">Status</label>
-            <select class="form-select" id="statusSelect" th:field="*{taskStatus}">
-                <option value="not_started">Not started</option>
-                <option value="in_progress">In progress</option>
-                <option value="blocked">Blocked</option>
-                <option value="completed">Completed</option>
-                <option value="archived">Archived</option>
-            </select>
-        </div>
-        <div class="w-50 mb-3">
-            <label class="form-label" for="dueDateInput">Due date</label>
-            <input class="form-control" id="dueDateInput"
-                   th:classappend="${#fields.hasErrors('dueDate')} ? 'is-invalid' : ''"
-                   th:field="*{dueDate}"
-                   type="date">
-        </div>
-        <button class="btn btn-primary" type="submit">Submit</button>
-    </form>
 </div>
-<footer class="bg-light py-4 mt-5 fixed-bottom">
-    <div class="container text-center">
-        <p class="mb-0">© 2025 Todo App by <a href="https://github.com/aliaksandr-pashynski">Aliaksandr Pashynski</a>
-        </p>
-    </div>
-</footer>
+<div th:replace="~{/fragments/footer}"></div>
 <script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
