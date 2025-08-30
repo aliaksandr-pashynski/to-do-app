@@ -1,7 +1,9 @@
 package com.pashynski.to_do_app.task.model;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.math.BigInteger;
-import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Date;
 
 public record TaskDto(
@@ -12,6 +14,7 @@ public record TaskDto(
         Date updatedAt,
         String status,
         String priority,
-        Instant dueDate
+        @DateTimeFormat(pattern = "yyyy-MM-dd")
+        LocalDate dueDate
 ) {
 }

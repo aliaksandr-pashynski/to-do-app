@@ -72,4 +72,15 @@ public class TaskController {
         model.addAttribute("task", task);
         return "task/view_task";
     }
+
+    @GetMapping("/task/edit/{taskId}")
+    public String editTask(
+            Model model,
+            @AuthenticationPrincipal UserWithToken userDetails,
+            @PathVariable(name = "taskId") BigInteger taskId
+    ) {
+        TaskDto task = taskService.getTaskById(userDetails, taskId);
+        model.addAttribute("task", task);
+        return "task/edit_task";
+    }
 }
