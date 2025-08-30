@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Edit task</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/style.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar}"></div>
+    <div class="flex-grow-1">
+        <div class="container">
+            <div th:replace="~{fragments/menu_tabs :: menu_tabs('')}"></div>
+            <h3 class="mt-2">Edit task</h3>
+            <hr class="me-4 ms-4">
+
+            <form method="post" th:action="@{/task/update}" th:object="${task}">
+                <div class="w-50 mb-3 mt-3">
+                    <label class="form-label" for="nameInput">Title</label>
+                    <input aria-describedby="emailHelp"
+                           class="form-control" id="nameInput"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''"
+                           th:field="*{name}"
+                           type="text">
+                    <div class="invalid-feedback" th:errors="*{name}" th:if="${#fields.hasErrors('name')}"></div>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="descriptionInput">Description</label>
+                    <textarea class="form-control" id="descriptionInput" th:field="*{description}"></textarea>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="prioritySelect">Priority</label>
+                    <select class="form-select" id="prioritySelect" th:field="*{priority}">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="statusSelect">Status</label>
+                    <select class="form-select" id="statusSelect" th:field="*{status}">
+                        <option value="not_started">Not started</option>
+                        <option value="in_progress">In progress</option>
+                        <option value="blocked">Blocked</option>
+                        <option value="completed">Completed</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </div>
+                <div class="w-50 mb-3">
+                    <label class="form-label" for="dueDateInput">Due date</label>
+                    <input class="form-control" id="dueDateInput"
+                           th:classappend="${#fields.hasErrors('dueDate')} ? 'is-invalid' : ''"
+                           th:field="*{dueDate}" type="date">
+                </div>
+                <button class="btn btn-primary" type="submit">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="~{/fragments/footer}"></div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

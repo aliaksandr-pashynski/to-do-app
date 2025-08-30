@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigInteger;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 
@@ -48,7 +49,7 @@ public class TaskService {
                 saved.getUpdatedAt(),
                 saved.getStatus().name(),
                 saved.getPriority().name(),
-                saved.getDueDate()
+                saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
         );
     }
 
@@ -67,7 +68,7 @@ public class TaskService {
                         e.getUpdatedAt(),
                         e.getStatus().name(),
                         e.getPriority().name(),
-                        e.getDueDate()
+                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
                 ));
     }
 
@@ -82,7 +83,7 @@ public class TaskService {
                         e.getUpdatedAt(),
                         e.getStatus().name(),
                         e.getPriority().name(),
-                        e.getDueDate()
+                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
                 )).toList();
     }
 
@@ -96,7 +97,7 @@ public class TaskService {
                 taskEntity.getUpdatedAt(),
                 taskEntity.getStatus().name(),
                 taskEntity.getPriority().name(),
-                taskEntity.getDueDate()
+                taskEntity.getDueDate() != null ? taskEntity.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
         );
     }
 }
