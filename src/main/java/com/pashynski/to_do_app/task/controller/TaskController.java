@@ -4,6 +4,7 @@ import com.pashynski.to_do_app.security.jwt.UserWithToken;
 import com.pashynski.to_do_app.task.model.TaskDto;
 import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.task.request.CreateTaskRequest;
+import com.pashynski.to_do_app.task.request.UpdateTaskRequest;
 import com.pashynski.to_do_app.task.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -79,8 +81,28 @@ public class TaskController {
             @AuthenticationPrincipal UserWithToken userDetails,
             @PathVariable(name = "taskId") BigInteger taskId
     ) {
-        TaskDto task = taskService.getTaskById(userDetails, taskId);
-        model.addAttribute("task", task);
+        if (!model.containsAttribute("task")) {
+            TaskDto task = taskService.getTaskById(userDetails, taskId);
+            model.addAttribute("taskId", taskId);
+            model.addAttribute("task", task);
+        }
         return "task/edit_task";
+    }
+
+    @PostMapping("/task/update/{taskId}")
+    public String createTaskForm(
+            @Valid @ModelAttribute("task") UpdateTaskRequest updateRequest,
+            BindingResult bindingResult,
+            @AuthenticationPrincipal UserWithToken userDetails,
+            @PathVariable(name = "taskId") BigInteger taskId,
+            RedirectAttributes redirectAttributes
+    ) {
+        if (bindingResult.hasErrors()) {
+            redirectAttributes.addFlashAttribute("org.springframework.validation.BindingResult.task", bindingResult);
+            redirectAttributes.addFlashAttribute("task", updateRequest);
+            return "redirect:/task/edit/{taskId}";
+        }
+        taskService.updateTask(taskId, updateRequest, userDetails);
+        return "redirect:/task/view/{taskId}";
     }
 }

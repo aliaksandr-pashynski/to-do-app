@@ -6,6 +6,7 @@ import com.pashynski.to_do_app.task.model.TaskDto;
 import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.task.repository.TaskRepository;
 import com.pashynski.to_do_app.task.request.CreateTaskRequest;
+import com.pashynski.to_do_app.task.request.UpdateTaskRequest;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +17,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigInteger;
-import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -39,7 +40,7 @@ public class TaskService {
                 .setStatus(createTaskRequest.getTaskStatus())
                 .setUser(userEntity)
                 .setDueDate(createTaskRequest.getDueDate() != null ?
-                        createTaskRequest.getDueDate().atStartOfDay(ZoneId.of("UTC")).toInstant() : null);
+                        createTaskRequest.getDueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
         TaskEntity saved = taskRepository.saveAndFlush(taskEntity);
         return new TaskDto(
                 saved.getId(),
@@ -51,6 +52,31 @@ public class TaskService {
                 saved.getPriority().name(),
                 saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
         );
+    }
+
+    public TaskDto updateTask(BigInteger taskId, UpdateTaskRequest updateRequest, UserDetails userDetails) {
+        Optional<TaskEntity> findResult = taskRepository.findById(taskId);
+        if (findResult.isPresent()) {
+            TaskEntity taskEntity = findResult.get();
+            taskEntity.setName(updateRequest.name());
+            taskEntity.setDescription(updateRequest.description());
+            taskEntity.setStatus(updateRequest.status());
+            taskEntity.setPriority(updateRequest.priority());
+            taskEntity.setDueDate(updateRequest.dueDate() != null ?
+                    updateRequest.dueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
+            TaskEntity saved = taskRepository.save(taskEntity);
+            return new TaskDto(
+                    saved.getId(),
+                    saved.getName(),
+                    saved.getDescription(),
+                    saved.getCreatedAt(),
+                    saved.getUpdatedAt(),
+                    saved.getStatus().name(),
+                    saved.getPriority().name(),
+                    saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null);
+        } else {
+            return null;
+        }
     }
 
     public Page<TaskDto> getAllTasks(
