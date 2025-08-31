@@ -34,7 +34,7 @@
             <div th:text="${task.priority}"></div>
             <hr class="me-4 ms-4">
             <div class="fw-bolder">Due date</div>
-            <div th:text="${#dates.format(task.dueDate, 'dd/MMM/yyyy')}"></div>
+            <div th:text="${#temporals.format(task.dueDate, 'dd-MM-yyyy')}"></div>
             <hr class="me-4 ms-4">
             <a class="btn btn-primary" th:href="@{/task/edit/{id}(id=${task.id})}">Edit</a>
             <a class="btn btn-danger" th:href="@{/task/delete/{id}(id=${task.id})}">Delete</a>
