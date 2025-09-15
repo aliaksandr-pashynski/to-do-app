@@ -8,5 +8,9 @@ spring:
     username: "postgres"
     password: "postgres"
 
+server:
+  servlet:
+    context-path: /todo
+
 jwt:
   secret: "grwwccafkhqdkqpwikgnnmenlbwirpgr"
