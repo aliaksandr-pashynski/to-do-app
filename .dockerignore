@@ -1,0 +1,100 @@
+# Gradle Spring Boot Docker Ignore
+# Prevents unnecessary files from being copied into Docker image
+
+# Build outputs (exclude all, then include only the jar)
+build/
+!build/libs/
+build/libs/*
+!build/libs/*.jar
+!build/libs/*-plain.jar
+
+# Gradle cache and wrapper (exclude all, then include only wrapper jar)
+.gradle/
+gradle/
+!gradle/wrapper/
+gradle/wrapper/*
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Gradle scripts (keep these for multi-stage builds)
+!gradlew
+!gradlew.bat
+!build.gradle
+!build.gradle.kts
+!settings.gradle
+!settings.gradle.kts
+!gradle.properties
+
+# Source code (keep for multi-stage builds)
+!src/
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+.gitmodules
+
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+jspm_packages/
+bower_components/
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage reports
+coverage/
+*.lcov
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Docker files (optional - exclude if you want to keep in image)
+#Dockerfile
+#docker-compose.yml
+#docker-compose.*.yml
+.dockerignore
+
+# Environment files (should be provided separately)
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Documentation (optional - exclude if you want README in image)
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+LICENSE
+
+# Application specific excludes
+/config/development/
+/config/test/
+/uploads/
+/temp/
