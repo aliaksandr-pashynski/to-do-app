@@ -1,0 +1,24 @@
+name: Build Docker Image on OrangePi
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to build'
+        required: true
+        default: 'main'
+        type: string
+
+jobs:
+  build-docker-image:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout specific branch
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ github.event.inputs.branch || github.ref }}
+    - name: Build Docker image
+      run: |
+        BRANCH_NAME=$(echo "${{ github.event.inputs.branch || github.ref_name }}" | sed 's/[^a-zA-Z0-9]/-/g')
+        docker build -t your-app:$BRANCH_NAME -t your-app:${{ github.sha }} .
