@@ -1,6 +1,8 @@
 name: Build Docker Image on OrangePi
 
 on:
+  push: # Temporary - remove after testing
+    branches: [ aliaksandr-pashynski-patch-1 ]
   workflow_dispatch:
     inputs:
       branch:
