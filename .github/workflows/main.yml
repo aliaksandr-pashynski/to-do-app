@@ -1,4 +1,4 @@
-name: Build Docker Image on OrangePi
+name: Deploy branch to Kubernetes
 
 on:
   workflow_dispatch:
@@ -23,4 +23,6 @@ jobs:
           docker build -t to-do-app:${{ github.sha }} .
           docker save to-do-app:${{ github.sha }} -o to-do-app.tar
           k3s ctr images import to-do-app.tar
-          kubectl set image deployment/to-do-app to-do-app=to-do-app:${{ github.sha }}
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/to-do-app to-do-app=to-do-app:${{ github.sha }} -n todo-app
