@@ -21,3 +21,6 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t to-do-app:${{ github.sha }} .
+          docker save to-do-app:${{ github.sha }} -o to-do-app.tar
+          k3s ctr images import to-do-app.tar
+          kubectl rollout restart deployment/to-do-app -n todo-app
