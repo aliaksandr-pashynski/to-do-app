@@ -2,15 +2,26 @@ spring:
   application:
     name: to-do-app
 
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: ${KEYCLOAK_CLIENT_ID}
+            client-secret: ${KEYCLOAK_CLIENT_SECRET}
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+        provider:
+          keycloak:
+            issuer-uri: ${KEYCLOAK_ISSUER}
+            user-name-attribute: preferred_username
+
   datasource:
-    url: "jdbc:postgresql://192.168.100.6:30001/to-do-app"
+    url: "jdbc:postgresql://${PG_DB_HOST}:${PG_DB_PORT}/${PG_DB_NAME}"
     driver-class-name: "org.postgresql.Driver"
-    username: "postgres"
-    password: "postgres"
+    username: ${PG_DB_USERNAME}
+    password: ${PG_DB_PASSWORD}
 
 server:
   servlet:
     context-path: /todo
-
-jwt:
-  secret: "grwwccafkhqdkqpwikgnnmenlbwirpgr"
