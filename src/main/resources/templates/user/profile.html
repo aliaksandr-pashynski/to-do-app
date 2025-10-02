@@ -27,20 +27,11 @@
             <img alt="profile image"
                  class="rounded"
                  height="200"
-                 th:onerror="this.onerror=null;this.src='/public/img/default-profile-img.png'"
-                 th:src="@{/profile/img/{id}(id=${#authentication.principal.userId})}"
+                 th:src="@{/public/img/default-profile-img.png}"
                  width="200">
             <div class="mb-3">
-                <form enctype="multipart/form-data" method="POST" th:action="@{/upload/profile}">
-                    <div class="w-50 mb-3 mt-3">
-                        <input class="form-control" name="file" type="file" accept="image/jpeg, image/png" id="formFile" required>
-                        <div class="mt-2">
-                            <button class="btn btn-primary" type="submit">Upload</button>
-                        </div>
-                    </div>
-                </form>
+
             </div>
-            </form>
         </div>
     </div>
     <div th:replace="~{/fragments/footer}"></div>

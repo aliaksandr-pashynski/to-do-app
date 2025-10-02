@@ -1,11 +1,12 @@
 package com.pashynski.to_do_app.task.repository;
 
+import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
+import com.pashynski.to_do_app.domain.task.entity.TaskPriority;
+import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
+import com.pashynski.to_do_app.domain.task.model.TaskFilters;
+import com.pashynski.to_do_app.domain.task.repository.TaskRepository;
 import com.pashynski.to_do_app.role.entity.RoleEntity;
 import com.pashynski.to_do_app.role.repository.RoleRepository;
-import com.pashynski.to_do_app.task.entity.TaskEntity;
-import com.pashynski.to_do_app.task.entity.TaskPriority;
-import com.pashynski.to_do_app.task.entity.TaskStatus;
-import com.pashynski.to_do_app.task.model.TaskFilters;
 import com.pashynski.to_do_app.user.entity.UserEntity;
 import com.pashynski.to_do_app.user.repository.UserRepository;
 import org.assertj.core.api.Assertions;
