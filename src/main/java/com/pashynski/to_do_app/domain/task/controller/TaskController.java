@@ -104,4 +104,13 @@ public class TaskController {
         taskService.updateTask(taskId, updateRequest);
         return "redirect:/task/view/{taskId}";
     }
+
+    @GetMapping("/task/delete/{taskId}")
+    public String deleteTask(
+            @PathVariable(name = "taskId") BigInteger taskId,
+            @AuthenticationPrincipal OidcUser userDetails
+    ) {
+        taskService.deleteTaskById(userDetails, taskId);
+        return "redirect:/task/list";
+    }
 }

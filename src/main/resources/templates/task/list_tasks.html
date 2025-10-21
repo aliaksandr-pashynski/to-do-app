@@ -160,17 +160,15 @@
                         </tr>
                         </tbody>
                     </table>
+                    <!-- Show empty state message if no tasks -->
+                    <div class="alert alert-info mt-4 text-center" th:if="${tasksData.numberOfElements == 0}">
+                        <h4>You don't have any tasks yet!</h4>
+                        <p>Get started by creating your first task.</p>
+                        <a class="btn btn-primary" th:href="@{/task/create}">
+                            Create New Task
+                        </a>
+                    </div>
                 </div>
-
-            </div>
-
-            <!-- Show empty state message if no tasks -->
-            <div class="alert alert-info mt-4 text-center" th:if="${tasksData.numberOfElements == 0}">
-                <h4>You don't have any tasks yet!</h4>
-                <p>Get started by creating your first task.</p>
-                <a class="btn btn-primary" th:href="@{/task/create}">
-                    Create New Task
-                </a>
             </div>
         </div>
     </div>
