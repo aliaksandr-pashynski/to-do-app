@@ -121,4 +121,8 @@ public class TaskService {
                 taskEntity.getDueDate() != null ? taskEntity.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
         );
     }
+
+    public void deleteTaskById(OidcUser userDetails, BigInteger taskId) {
+        taskRepository.deleteByTaskIdAndSubjectId(UUID.fromString(userDetails.getSubject()), taskId);
+    }
 }
