@@ -23,5 +23,9 @@ spring:
     password: ${PG_DB_PASSWORD}
 
 server:
+  error:
+    whitelabel:
+      enabled: false
+    path: /error
   servlet:
     context-path: /todo
