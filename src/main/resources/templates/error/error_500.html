@@ -1,0 +1,27 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Internal Server Error - 500</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/style.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar}"></div>
+    <div class="flex-grow-1">
+        <div class="container">
+            <div th:replace="~{fragments/menu_tabs :: menu_tabs('')}"></div>
+            <div class="text-center">
+                <h1 class="display-1 fw-bold">500</h1>
+                <p class="fs-3 fw-medium mt-4">Internal server error</p>
+                <p class="mt-4 mb-5">We're experiencing technical difficulties. Please try again later.</p>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{/fragments/footer}"></div>
+</div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
