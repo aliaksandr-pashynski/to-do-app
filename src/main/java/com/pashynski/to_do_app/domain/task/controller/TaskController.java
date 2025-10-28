@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.domain.task.controller;
 
+import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.model.TaskDto;
 import com.pashynski.to_do_app.domain.task.model.TaskFilters;
 import com.pashynski.to_do_app.domain.task.request.CreateTaskRequest;
@@ -67,10 +68,9 @@ public class TaskController {
     @GetMapping("/task/view/{taskId}")
     public String viewTask(
             Model model,
-            @AuthenticationPrincipal OidcUser userDetails,
             @PathVariable(name = "taskId") BigInteger taskId
     ) {
-        TaskDto task = taskService.getTaskById(userDetails, taskId);
+        TaskDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
         model.addAttribute("task", task);
         return "task/view_task";
     }
@@ -78,11 +78,10 @@ public class TaskController {
     @GetMapping("/task/edit/{taskId}")
     public String editTask(
             Model model,
-            @AuthenticationPrincipal OidcUser userDetails,
             @PathVariable(name = "taskId") BigInteger taskId
     ) {
         if (!model.containsAttribute("task")) {
-            TaskDto task = taskService.getTaskById(userDetails, taskId);
+            TaskDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
             model.addAttribute("taskId", taskId);
             model.addAttribute("task", task);
         }
@@ -107,10 +106,9 @@ public class TaskController {
 
     @GetMapping("/task/delete/{taskId}")
     public String deleteTask(
-            @PathVariable(name = "taskId") BigInteger taskId,
-            @AuthenticationPrincipal OidcUser userDetails
+            @PathVariable(name = "taskId") BigInteger taskId
     ) {
-        taskService.deleteTaskById(userDetails, taskId);
+        taskService.deleteById(taskId);
         return "redirect:/task/list";
     }
 }
