@@ -15,6 +15,7 @@ public record TaskDto(
         String status,
         String priority,
         @DateTimeFormat(pattern = "yyyy-MM-dd")
-        LocalDate dueDate
+        LocalDate dueDate,
+        String subjectId
 ) {
 }

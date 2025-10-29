@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.domain.task.service;
 
+import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.model.TaskDto;
 import com.pashynski.to_do_app.domain.task.model.TaskFilters;
@@ -9,6 +10,9 @@ import com.pashynski.to_do_app.domain.task.request.UpdateTaskRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PostAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,21 +49,22 @@ public class TaskService {
                 saved.getUpdatedAt(),
                 saved.getStatus().name(),
                 saved.getPriority().name(),
-                saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
+                saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
+                saved.getSubjectId().toString()
         );
     }
 
     public TaskDto updateTask(BigInteger taskId, UpdateTaskRequest updateRequest) {
-        Optional<TaskEntity> findResult = taskRepository.findById(taskId);
-        if (findResult.isPresent()) {
-            TaskEntity taskEntity = findResult.get();
-            taskEntity.setName(updateRequest.name());
-            taskEntity.setDescription(updateRequest.description());
-            taskEntity.setStatus(updateRequest.status());
-            taskEntity.setPriority(updateRequest.priority());
-            taskEntity.setDueDate(updateRequest.dueDate() != null ?
+        OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        TaskEntity taskToUpdate = taskRepository.findFirstById(taskId).orElseThrow(TaskNotFoundException::new);
+        if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
+            taskToUpdate.setName(updateRequest.name());
+            taskToUpdate.setDescription(updateRequest.description());
+            taskToUpdate.setStatus(updateRequest.status());
+            taskToUpdate.setPriority(updateRequest.priority());
+            taskToUpdate.setDueDate(updateRequest.dueDate() != null ?
                     updateRequest.dueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
-            TaskEntity saved = taskRepository.save(taskEntity);
+            TaskEntity saved = taskRepository.save(taskToUpdate);
             return new TaskDto(
                     saved.getId(),
                     saved.getName(),
@@ -68,9 +73,12 @@ public class TaskService {
                     saved.getUpdatedAt(),
                     saved.getStatus().name(),
                     saved.getPriority().name(),
-                    saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null);
+                    saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
+                    saved.getSubjectId().toString());
         } else {
-            return null;
+            throw new AccessDeniedException(
+                    String.format("User %s doesn't have permission to delete task %s", principal.getSubject(), taskId)
+            );
         }
     }
 
@@ -89,7 +97,8 @@ public class TaskService {
                         e.getUpdatedAt(),
                         e.getStatus().name(),
                         e.getPriority().name(),
-                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
+                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
+                        e.getSubjectId().toString()
                 ));
     }
 
@@ -104,25 +113,37 @@ public class TaskService {
                         e.getUpdatedAt(),
                         e.getStatus().name(),
                         e.getPriority().name(),
-                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
+                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
+                        e.getSubjectId().toString()
                 )).toList();
     }
 
-    public TaskDto getTaskById(OidcUser userDetails, BigInteger taskId) {
-        TaskEntity taskEntity = taskRepository.findByTaskIdAndSubjectId(UUID.fromString(userDetails.getSubject()), taskId);
-        return new TaskDto(
-                taskEntity.getId(),
-                taskEntity.getName(),
-                taskEntity.getDescription(),
-                taskEntity.getCreatedAt(),
-                taskEntity.getUpdatedAt(),
-                taskEntity.getStatus().name(),
-                taskEntity.getPriority().name(),
-                taskEntity.getDueDate() != null ? taskEntity.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null
+    @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.getPrincipal().getSubject()")
+    public Optional<TaskDto> getTaskById(BigInteger taskId) {
+        return taskRepository.findFirstById(taskId).map(
+                taskEntity -> new TaskDto(
+                        taskEntity.getId(),
+                        taskEntity.getName(),
+                        taskEntity.getDescription(),
+                        taskEntity.getCreatedAt(),
+                        taskEntity.getUpdatedAt(),
+                        taskEntity.getStatus().name(),
+                        taskEntity.getPriority().name(),
+                        taskEntity.getDueDate() != null ? taskEntity.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
+                        taskEntity.getSubjectId().toString())
         );
     }
 
-    public void deleteTaskById(OidcUser userDetails, BigInteger taskId) {
-        taskRepository.deleteByTaskIdAndSubjectId(UUID.fromString(userDetails.getSubject()), taskId);
+
+    public void deleteById(BigInteger taskId) {
+        OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        TaskEntity taskToDelete = taskRepository.findFirstById(taskId).orElseThrow(TaskNotFoundException::new);
+        if (taskToDelete.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
+            taskRepository.deleteById(taskId);
+        } else {
+            throw new AccessDeniedException(
+                    String.format("User %s doesn't have permission to delete task %s", principal.getSubject(), taskId)
+            );
+        }
     }
 }
