@@ -16,10 +16,6 @@
                     <span th:text="${#authentication.principal.claims['email']}"></span>
                 </a>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" th:href="@{/user/profile}">Profile</a></li>
-                    <li>
-                        <hr class="dropdown-divider">
-                    </li>
                     <li>
                         <form method="post" th:action="@{/logout}">
                             <button class="dropdown-item" type="submit">Sign out</button>

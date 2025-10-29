@@ -118,7 +118,7 @@ public class TaskService {
                 )).toList();
     }
 
-    @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.principal.userInfo.claims['sub']")
+    @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.getPrincipal().getSubject()")
     public Optional<TaskDto> getTaskById(BigInteger taskId) {
         return taskRepository.findFirstById(taskId).map(
                 taskEntity -> new TaskDto(
