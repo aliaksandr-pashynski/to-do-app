@@ -1,12 +1,13 @@
 package com.pashynski.to_do_app.domain.task.service;
 
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
+import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
+import com.pashynski.to_do_app.domain.task.dto.TaskDto;
+import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
+import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
-import com.pashynski.to_do_app.domain.task.model.TaskDto;
-import com.pashynski.to_do_app.domain.task.model.TaskFilters;
+import com.pashynski.to_do_app.domain.task.mapper.TaskMapper;
 import com.pashynski.to_do_app.domain.task.repository.TaskRepository;
-import com.pashynski.to_do_app.domain.task.request.CreateTaskRequest;
-import com.pashynski.to_do_app.domain.task.request.UpdateTaskRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -18,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigInteger;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,52 +29,24 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class TaskService {
 
+    private final TaskMapper taskMapper;
+
     private final TaskRepository taskRepository;
 
-    public TaskDto saveTask(CreateTaskRequest createTaskRequest, OidcUser userDetails) {
-        TaskEntity taskEntity = new TaskEntity()
-                .setName(createTaskRequest.getName())
-                .setDescription(createTaskRequest.getDescription())
-                .setPriority(createTaskRequest.getTaskPriority())
-                .setStatus(createTaskRequest.getTaskStatus())
-                .setSubjectId(UUID.fromString(userDetails.getSubject()))
-                .setDueDate(createTaskRequest.getDueDate() != null ?
-                        createTaskRequest.getDueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
+    public TaskDto saveTask(CreateTaskDto createTaskDto, OidcUser userDetails) {
+        TaskEntity taskEntity = taskMapper.dtoToEntity(createTaskDto);
+        taskEntity.setSubjectId(UUID.fromString(userDetails.getSubject()));
         TaskEntity saved = taskRepository.saveAndFlush(taskEntity);
-        return new TaskDto(
-                saved.getId(),
-                saved.getName(),
-                saved.getDescription(),
-                saved.getCreatedAt(),
-                saved.getUpdatedAt(),
-                saved.getStatus().name(),
-                saved.getPriority().name(),
-                saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
-                saved.getSubjectId().toString()
-        );
+        return taskMapper.entityToDto(saved);
     }
 
-    public TaskDto updateTask(BigInteger taskId, UpdateTaskRequest updateRequest) {
+    public TaskDto updateTask(BigInteger taskId, UpdateTaskDto updateDto) {
         OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         TaskEntity taskToUpdate = taskRepository.findFirstById(taskId).orElseThrow(TaskNotFoundException::new);
         if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
-            taskToUpdate.setName(updateRequest.name());
-            taskToUpdate.setDescription(updateRequest.description());
-            taskToUpdate.setStatus(updateRequest.status());
-            taskToUpdate.setPriority(updateRequest.priority());
-            taskToUpdate.setDueDate(updateRequest.dueDate() != null ?
-                    updateRequest.dueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
+            taskMapper.updateTaskFromDto(updateDto, taskToUpdate);
             TaskEntity saved = taskRepository.save(taskToUpdate);
-            return new TaskDto(
-                    saved.getId(),
-                    saved.getName(),
-                    saved.getDescription(),
-                    saved.getCreatedAt(),
-                    saved.getUpdatedAt(),
-                    saved.getStatus().name(),
-                    saved.getPriority().name(),
-                    saved.getDueDate() != null ? saved.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
-                    saved.getSubjectId().toString());
+            return taskMapper.entityToDto(saved);
         } else {
             throw new AccessDeniedException(
                     String.format("User %s doesn't have permission to delete task %s", principal.getSubject(), taskId)
@@ -88,50 +60,17 @@ public class TaskService {
             Pageable pageable
     ) {
         Page<TaskEntity> taskEntities = taskRepository.findAllBySubjectId(UUID.fromString(userDetails.getSubject()), taskFilters, pageable);
-        return taskEntities
-                .map(e -> new TaskDto(
-                        e.getId(),
-                        e.getName(),
-                        e.getDescription(),
-                        e.getCreatedAt(),
-                        e.getUpdatedAt(),
-                        e.getStatus().name(),
-                        e.getPriority().name(),
-                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
-                        e.getSubjectId().toString()
-                ));
+        return taskEntities.map(taskMapper::entityToDto);
     }
 
     public List<TaskDto> getTodayTasks(OidcUser userDetails) {
         List<TaskEntity> taskEntities = taskRepository.findTasksForToday(UUID.fromString(userDetails.getSubject()));
-        return taskEntities.stream()
-                .map(e -> new TaskDto(
-                        e.getId(),
-                        e.getName(),
-                        e.getDescription(),
-                        e.getCreatedAt(),
-                        e.getUpdatedAt(),
-                        e.getStatus().name(),
-                        e.getPriority().name(),
-                        e.getDueDate() != null ? e.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
-                        e.getSubjectId().toString()
-                )).toList();
+        return taskEntities.stream().map(taskMapper::entityToDto).toList();
     }
 
     @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.getPrincipal().getSubject()")
     public Optional<TaskDto> getTaskById(BigInteger taskId) {
-        return taskRepository.findFirstById(taskId).map(
-                taskEntity -> new TaskDto(
-                        taskEntity.getId(),
-                        taskEntity.getName(),
-                        taskEntity.getDescription(),
-                        taskEntity.getCreatedAt(),
-                        taskEntity.getUpdatedAt(),
-                        taskEntity.getStatus().name(),
-                        taskEntity.getPriority().name(),
-                        taskEntity.getDueDate() != null ? taskEntity.getDueDate().atZone(ZoneOffset.UTC).toLocalDate() : null,
-                        taskEntity.getSubjectId().toString())
-        );
+        return taskRepository.findFirstById(taskId).map(taskMapper::entityToDto);
     }
 
 

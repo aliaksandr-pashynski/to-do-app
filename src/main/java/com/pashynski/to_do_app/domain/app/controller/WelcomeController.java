@@ -12,4 +12,9 @@ public class WelcomeController {
     public String welcome() {
         return "welcome";
     }
+
+    @GetMapping("/")
+    public String welcomeRedirect() {
+        return "redirect:/welcome";
+    }
 }
