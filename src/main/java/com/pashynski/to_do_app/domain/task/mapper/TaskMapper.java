@@ -1,17 +1,27 @@
 package com.pashynski.to_do_app.domain.task.mapper;
 
+import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
+import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.entity.TaskPriority;
 import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.ValueMapping;
 
-@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
+@Mapper(
+        componentModel = MappingConstants.ComponentModel.SPRING,
+        uses = DateMapper.class
+)
 public interface TaskMapper {
 
     TaskDto entityToDto(TaskEntity entity);
+
+    TaskEntity dtoToEntity(CreateTaskDto dto);
+
+    void updateTaskFromDto(UpdateTaskDto updateDto, @MappingTarget TaskEntity task);
 
     @ValueMapping(source = "not_started", target = "Not started")
     @ValueMapping(source = "in_progress", target = "In progress")

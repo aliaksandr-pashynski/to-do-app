@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigInteger;
-import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -35,28 +34,17 @@ public class TaskService {
     private final TaskRepository taskRepository;
 
     public TaskDto saveTask(CreateTaskDto createTaskDto, OidcUser userDetails) {
-        TaskEntity taskEntity = new TaskEntity()
-                .setName(createTaskDto.name())
-                .setDescription(createTaskDto.description())
-                .setPriority(createTaskDto.taskPriority())
-                .setStatus(createTaskDto.taskStatus())
-                .setSubjectId(UUID.fromString(userDetails.getSubject()))
-                .setDueDate(createTaskDto.dueDate() != null ?
-                        createTaskDto.dueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
+        TaskEntity taskEntity = taskMapper.dtoToEntity(createTaskDto);
+        taskEntity.setSubjectId(UUID.fromString(userDetails.getSubject()));
         TaskEntity saved = taskRepository.saveAndFlush(taskEntity);
         return taskMapper.entityToDto(saved);
     }
 
-    public TaskDto updateTask(BigInteger taskId, UpdateTaskDto updateRequest) {
+    public TaskDto updateTask(BigInteger taskId, UpdateTaskDto updateDto) {
         OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         TaskEntity taskToUpdate = taskRepository.findFirstById(taskId).orElseThrow(TaskNotFoundException::new);
         if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
-            taskToUpdate.setName(updateRequest.name());
-            taskToUpdate.setDescription(updateRequest.description());
-            taskToUpdate.setStatus(updateRequest.status());
-            taskToUpdate.setPriority(updateRequest.priority());
-            taskToUpdate.setDueDate(updateRequest.dueDate() != null ?
-                    updateRequest.dueDate().atStartOfDay(ZoneOffset.UTC).toInstant() : null);
+            taskMapper.updateTaskFromDto(updateDto, taskToUpdate);
             TaskEntity saved = taskRepository.save(taskToUpdate);
             return taskMapper.entityToDto(saved);
         } else {

@@ -10,8 +10,8 @@ public record CreateTaskDto(
         @NotBlank
         String name,
         String description,
-        TaskPriority taskPriority,
-        TaskStatus taskStatus,
+        TaskPriority priority,
+        TaskStatus status,
         LocalDate dueDate
 ) {
 }

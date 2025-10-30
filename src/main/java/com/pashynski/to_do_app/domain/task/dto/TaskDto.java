@@ -4,6 +4,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigInteger;
 import java.time.Instant;
+import java.time.LocalDate;
 
 public record TaskDto(
         BigInteger id,
@@ -14,7 +15,7 @@ public record TaskDto(
         String status,
         String priority,
         @DateTimeFormat(pattern = "yyyy-MM-dd")
-        Instant dueDate,
+        LocalDate dueDate,
         String subjectId
 ) {
 }
