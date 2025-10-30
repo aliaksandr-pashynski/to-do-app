@@ -1,7 +1,7 @@
 package com.pashynski.to_do_app.domain.task.repository;
 
+import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
-import com.pashynski.to_do_app.domain.task.model.TaskFilters;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -33,6 +33,4 @@ public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
     List<TaskEntity> findTasksForToday(UUID subjectId);
 
     Optional<TaskEntity> findFirstById(BigInteger taskId);
-
-//    void deleteById(BigInteger taskId);
 }

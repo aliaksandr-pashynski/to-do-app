@@ -1,4 +1,4 @@
-package com.pashynski.to_do_app.domain.task.model;
+package com.pashynski.to_do_app.domain.task.dto;
 
 import com.pashynski.to_do_app.domain.task.entity.TaskPriority;
 import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
@@ -6,5 +6,7 @@ import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
 import java.util.List;
 
 
-public record TaskFilters(List<TaskStatus> status, List<TaskPriority> priority) {
+public record TaskFilters(
+        List<TaskStatus> status,
+        List<TaskPriority> priority) {
 }

@@ -1,10 +1,10 @@
 package com.pashynski.to_do_app.domain.task.controller;
 
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
-import com.pashynski.to_do_app.domain.task.model.TaskDto;
-import com.pashynski.to_do_app.domain.task.model.TaskFilters;
-import com.pashynski.to_do_app.domain.task.request.CreateTaskRequest;
-import com.pashynski.to_do_app.domain.task.request.UpdateTaskRequest;
+import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
+import com.pashynski.to_do_app.domain.task.dto.TaskDto;
+import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
+import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,20 +28,20 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping("/task/create")
-    public String createTaskForm(@ModelAttribute("taskData") CreateTaskRequest createTaskRequest) {
+    public String createTaskForm(@ModelAttribute("taskData") CreateTaskDto createTaskDto) {
         return "task/create_task";
     }
 
     @PostMapping("/task/create")
     public String createTask(
-            @Valid @ModelAttribute("taskData") CreateTaskRequest createTaskRequest,
+            @Valid @ModelAttribute("taskData") CreateTaskDto createTaskDto,
             BindingResult bindingResult,
             @AuthenticationPrincipal OidcUser userDetails
     ) {
         if (bindingResult.hasErrors()) {
             return "task/create_task";
         }
-        taskService.saveTask(createTaskRequest, userDetails);
+        taskService.saveTask(createTaskDto, userDetails);
         return "redirect:/task/list";
     }
 
@@ -90,7 +90,7 @@ public class TaskController {
 
     @PostMapping("/task/update/{taskId}")
     public String updateTask(
-            @Valid @ModelAttribute("task") UpdateTaskRequest updateRequest,
+            @Valid @ModelAttribute("task") UpdateTaskDto updateRequest,
             BindingResult bindingResult,
             @PathVariable(name = "taskId") BigInteger taskId,
             RedirectAttributes redirectAttributes

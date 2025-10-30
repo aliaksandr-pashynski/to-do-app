@@ -11,7 +11,6 @@ import org.hibernate.type.SqlTypes;
 
 import java.math.BigInteger;
 import java.time.Instant;
-import java.util.Date;
 import java.util.UUID;
 
 @Data
@@ -31,11 +30,11 @@ public class TaskEntity {
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false, insertable = false)
-    private Date createdAt;
+    private Instant createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at")
-    private Date updatedAt;
+    private Instant updatedAt;
 
     @Column(name = "sub_id", nullable = false)
     private UUID subjectId;
