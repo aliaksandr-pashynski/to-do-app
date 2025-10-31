@@ -6,13 +6,13 @@ import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.entity.TaskPriority;
 import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingConstants;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.ValueMapping;
+import org.mapstruct.*;
+
+import java.util.UUID;
 
 @Mapper(
         componentModel = MappingConstants.ComponentModel.SPRING,
+        unmappedTargetPolicy = ReportingPolicy.IGNORE,
         uses = DateMapper.class
 )
 public interface TaskMapper {
@@ -35,4 +35,8 @@ public interface TaskMapper {
     @ValueMapping(source = "high", target = "High")
     @ValueMapping(source = "critical", target = "Critical")
     String priorityToCustomString(TaskPriority status);
+
+    default String mapSubjectId(UUID subjectId) {
+        return subjectId != null ? subjectId.toString() : null;
+    }
 }
