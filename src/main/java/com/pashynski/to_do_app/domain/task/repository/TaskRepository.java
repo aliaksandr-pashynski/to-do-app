@@ -1,6 +1,6 @@
 package com.pashynski.to_do_app.domain.task.repository;
 
-import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
+import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,13 +17,17 @@ import java.util.UUID;
 public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
 
     @Query("""
-            SELECT t FROM TaskEntity t
-            WHERE t.subjectId = :subjectId
-            AND (:#{#filters.status} IS NULL OR t.status IN :#{#filters.status})
-            AND (:#{#filters.priority} IS NULL OR t.priority IN :#{#filters.priority})
+             SELECT t FROM TaskEntity t
+             WHERE t.subjectId = :subjectId
+             AND (:#{#filters.status} IS NULL OR t.status IN :#{#filters.status})
+             AND (:#{#filters.priority} IS NULL OR t.priority IN :#{#filters.priority})
+             AND (:#{#filters.createdAtFrom == null} = true OR CAST(t.createdAt AS LocalDate) >= :#{#filters.createdAtFrom})
+             AND (:#{#filters.createdAtTo == null} = true OR CAST(t.createdAt AS LocalDate) <= :#{#filters.createdAtTo})
+             AND (:#{#filters.dueDateFrom == null} = true OR CAST(t.dueDate AS LocalDate) >= :#{#filters.dueDateFrom})
+             AND (:#{#filters.dueDateTo == null} = true OR CAST(t.dueDate AS LocalDate) <= :#{#filters.dueDateTo})
             """
     )
-    Page<TaskEntity> findAllBySubjectId(UUID subjectId, TaskFilters filters, Pageable pageable);
+    Page<TaskEntity> findAllBySubjectId(UUID subjectId, TaskFiltersDto filters, Pageable pageable);
 
     @Query("""
             SELECT t FROM TaskEntity t

@@ -3,7 +3,7 @@ package com.pashynski.to_do_app.domain.task.service;
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
+import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
 import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.mapper.TaskMapper;
@@ -56,7 +56,7 @@ public class TaskService {
 
     public Page<TaskDto> getAllTasks(
             OidcUser userDetails,
-            TaskFilters taskFilters,
+            TaskFiltersDto taskFilters,
             Pageable pageable
     ) {
         Page<TaskEntity> taskEntities = taskRepository.findAllBySubjectId(UUID.fromString(userDetails.getSubject()), taskFilters, pageable);
