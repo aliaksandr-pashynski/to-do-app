@@ -106,6 +106,34 @@
                             </label>
                         </div>
                         <hr class="me-4 ms-4">
+                        <div class="fw-semibold mb-3">Created at</div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label for="createdAtFromInput" class="form-label me-3 w-25">From:</label>
+                                <input class="form-control w-75 me-3" id="createdAtFromInput" name="createdAtFrom"
+                                       th:value="${param.createdAtFrom}" type="date">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label for="createdAtToInput" class="form-label me-3 w-25">To:</label>
+                                <input class="form-control w-75 me-3" id="createdAtToInput" name="createdAtTo"
+                                       th:value="${param.createdAtTo}" type="date">
+                            </div>
+                        </div>
+                        <hr class="me-4 ms-4">
+                        <div class="fw-semibold mb-3">Due date</div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label for="dueDateFromInput" class="form-label me-3 w-25">From:</label>
+                                <input class="form-control w-75 me-3" id="dueDateFromInput" name="dueDateFrom"
+                                       th:value="${param.dueDateFrom}" type="date">
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <label for="dueDateToInput" class="form-label me-3 w-25">To:</label>
+                                <input class="form-control w-75 me-3" id="dueDateToInput" name="dueDateTo"
+                                       th:value="${param.dueDateTo}" type="date">
+                            </div>
+                        </div>
+                        <hr class="me-4 ms-4">
                         <div class="mt-2">
                             <button class="btn btn-primary" type="submit">Apply Filters</button>
                         </div>

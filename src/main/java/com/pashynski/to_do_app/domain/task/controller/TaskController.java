@@ -3,7 +3,7 @@ package com.pashynski.to_do_app.domain.task.controller;
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskFilters;
+import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
 import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.service.TaskService;
 import jakarta.validation.Valid;
@@ -48,7 +48,7 @@ public class TaskController {
     @GetMapping("/task/list")
     public String listTasks(
             @RequestParam(value = "page", defaultValue = "1") int page,
-            @ModelAttribute TaskFilters taskFilters,
+            @ModelAttribute TaskFiltersDto taskFilters,
             Model model,
             @AuthenticationPrincipal OidcUser userDetails
     ) {
