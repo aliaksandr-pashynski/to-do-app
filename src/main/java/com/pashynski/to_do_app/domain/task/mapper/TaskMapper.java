@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.domain.task.mapper;
 
+import com.pashynski.to_do_app.domain.comment.mapper.CommentMapper;
 import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
 import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
@@ -11,7 +12,7 @@ import org.mapstruct.*;
 @Mapper(
         componentModel = MappingConstants.ComponentModel.SPRING,
         unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        uses = DateMapper.class
+        uses = {DateMapper.class, CommentMapper.class}
 )
 public interface TaskMapper {
 
