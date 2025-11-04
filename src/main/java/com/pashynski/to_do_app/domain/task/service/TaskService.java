@@ -1,5 +1,10 @@
 package com.pashynski.to_do_app.domain.task.service;
 
+import com.pashynski.to_do_app.domain.comment.dto.CreateCommentDto;
+import com.pashynski.to_do_app.domain.comment.dto.DeleteCommentDto;
+import com.pashynski.to_do_app.domain.comment.entity.CommentEntity;
+import com.pashynski.to_do_app.domain.comment.mapper.CommentMapper;
+import com.pashynski.to_do_app.domain.comment.repository.CommentRepository;
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
@@ -30,6 +35,10 @@ import java.util.UUID;
 public class TaskService {
 
     private final TaskMapper taskMapper;
+
+    private final CommentMapper commentMapper;
+
+    private final CommentRepository commentRepository;
 
     private final TaskRepository taskRepository;
 
@@ -82,6 +91,33 @@ public class TaskService {
         } else {
             throw new AccessDeniedException(
                     String.format("User %s doesn't have permission to delete task %s", principal.getSubject(), taskId)
+            );
+        }
+    }
+
+
+    public void addCommentToTask(CreateCommentDto createCommentDto) {
+        OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        TaskEntity taskToUpdate = taskRepository.findFirstById(createCommentDto.taskId()).orElseThrow(TaskNotFoundException::new);
+        if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
+            CommentEntity commentEntity = commentMapper.toEntity(createCommentDto);
+            commentEntity.setTask(taskToUpdate);
+            commentRepository.save(commentEntity);
+        } else {
+            throw new AccessDeniedException(
+                    String.format("User %s doesn't have permission to add comments to task %s", principal.getSubject(), createCommentDto.taskId())
+            );
+        }
+    }
+
+    public void deleteTaskComment(DeleteCommentDto deleteCommentDto) {
+        OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        TaskEntity taskToUpdate = taskRepository.findFirstById(deleteCommentDto.taskId()).orElseThrow(TaskNotFoundException::new);
+        if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
+            commentRepository.deleteById(deleteCommentDto.commentId());
+        } else {
+            throw new AccessDeniedException(
+                    String.format("User %s doesn't have permission to add comments to task %s", principal.getSubject(), deleteCommentDto.taskId())
             );
         }
     }

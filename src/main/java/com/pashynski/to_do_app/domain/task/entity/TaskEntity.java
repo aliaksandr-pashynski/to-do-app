@@ -1,5 +1,6 @@
 package com.pashynski.to_do_app.domain.task.entity;
 
+import com.pashynski.to_do_app.domain.comment.entity.CommentEntity;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
@@ -11,6 +12,7 @@ import org.hibernate.type.SqlTypes;
 
 import java.math.BigInteger;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -51,4 +53,7 @@ public class TaskEntity {
 
     @Column(name = "due_date")
     private Instant dueDate;
+
+    @OneToMany(mappedBy = "task", orphanRemoval = true)
+    private List<CommentEntity> comments;
 }
