@@ -87,7 +87,7 @@ public class TaskController {
 
     @PostMapping("/task/update/{taskId}")
     public String updateTask(
-            @Valid @ModelAttribute("task") UpdateTaskDto updateRequest,
+            @Valid @ModelAttribute("task") TaskUpdateDto updateRequest,
             BindingResult bindingResult,
             @PathVariable(name = "taskId") BigInteger taskId,
             RedirectAttributes redirectAttributes
@@ -101,11 +101,11 @@ public class TaskController {
         return "redirect:/task/view/{taskId}";
     }
 
-    @GetMapping("/task/delete/{taskId}")
+    @PostMapping("/task/delete")
     public String deleteTask(
-            @PathVariable(name = "taskId") BigInteger taskId
+            @ModelAttribute TaskDeleteDto taskDeleteDto
     ) {
-        taskService.deleteById(taskId);
+        taskService.deleteById(taskDeleteDto.taskId());
         return "redirect:/task/list";
     }
 }
