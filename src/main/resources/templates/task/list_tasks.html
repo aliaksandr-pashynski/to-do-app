@@ -1,10 +1,12 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link href="/favicon.ico" rel="icon" th:href="@{/favicon.ico}" type="image/x-icon">
     <meta charset="UTF-8">
     <meta content="ie=edge" http-equiv="X-UA-Compatible">
     <title>All tasks</title>
     <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap-icons.min.css}">
     <link rel="stylesheet" th:href="@{/public/css/style.css}">
 </head>
 <body>
@@ -140,65 +142,9 @@
                     </form>
                 </div>
                 <div class="col-md-10">
-                    <table class="table table-striped" th:if="${tasksData.numberOfElements > 0}">
-                        <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Created at</th>
-                            <th>Status</th>
-                            <th>Priority</th>
-                            <th>Actions</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="task : ${tasksData}">
-                            <td th:text="${task.name}"></td>
-                            <td th:text="${#dates.format(task.createdAt, 'dd-MM-yyyy')}"></td>
-                            <td th:text="${task.status}"></td>
-                            <td th:text="${task.priority}"></td>
-                            <td>
-                                <div class="nav-item dropdown">
-                                    <a aria-expanded="false" class="nav-link text-black"
-                                       data-bs-toggle="dropdown" href="#"
-                                       role="button">
-                                        <svg class="bi bi-three-dots" fill="currentColor" height="16"
-                                             viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
-                                        </svg>
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li>
-                                            <a class="dropdown-item"
-                                               th:href="@{/task/view/{id}(id=${task.id})}">View</a>
-                                        </li>
-                                        <li>
-                                            <a class="dropdown-item"
-                                               th:href="@{/task/edit/{id}(id=${task.id})}">Edit</a></li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li>
-                                        <li>
-                                            <form method="post" th:action="@{/task/delete}">
-                                                <input name="taskId" th:value="${task.id}" type="hidden">
-                                                <button class="btn btn-link text-danger" style="text-decoration: none;"
-                                                        type="submit">Delete
-                                                </button>
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    <!-- Show empty state message if no tasks -->
-                    <div class="alert alert-info mt-4 text-center" th:if="${tasksData.numberOfElements == 0}">
-                        <h4>You don't have any tasks yet!</h4>
-                        <p>Get started by creating your first task.</p>
-                        <a class="btn btn-primary" th:href="@{/task/create}">
-                            Create New Task
-                        </a>
+                    <hr class="me-4 ms-4">
+                    <div th:each="task : ${tasksData}">
+                        <div th:replace="~{fragments/task-card :: task-card(task=${task})}"></div>
                     </div>
                 </div>
             </div>
