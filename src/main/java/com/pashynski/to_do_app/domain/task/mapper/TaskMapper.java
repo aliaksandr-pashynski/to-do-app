@@ -3,6 +3,7 @@ package com.pashynski.to_do_app.domain.task.mapper;
 import com.pashynski.to_do_app.domain.comment.mapper.CommentMapper;
 import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
 import com.pashynski.to_do_app.domain.task.dto.TaskDto;
+import com.pashynski.to_do_app.domain.task.dto.TaskWithCommentsDto;
 import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.entity.TaskPriority;
@@ -17,6 +18,8 @@ import org.mapstruct.*;
 public interface TaskMapper {
 
     TaskDto entityToDto(TaskEntity entity);
+
+    TaskWithCommentsDto entityToWithCommentsDto(TaskEntity entity);
 
     TaskEntity dtoToEntity(CreateTaskDto dto);
 
