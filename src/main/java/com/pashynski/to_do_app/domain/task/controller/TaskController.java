@@ -1,10 +1,7 @@
 package com.pashynski.to_do_app.domain.task.controller;
 
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
-import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
-import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
+import com.pashynski.to_do_app.domain.task.dto.*;
 import com.pashynski.to_do_app.domain.task.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -70,7 +67,7 @@ public class TaskController {
             Model model,
             @PathVariable(name = "taskId") BigInteger taskId
     ) {
-        TaskDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
+        TaskWithCommentsDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
         model.addAttribute("task", task);
         return "task/view_task";
     }
@@ -81,7 +78,7 @@ public class TaskController {
             @PathVariable(name = "taskId") BigInteger taskId
     ) {
         if (!model.containsAttribute("task")) {
-            TaskDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
+            TaskWithCommentsDto task = taskService.getTaskById(taskId).orElseThrow(TaskNotFoundException::new);
             model.addAttribute("taskId", taskId);
             model.addAttribute("task", task);
         }

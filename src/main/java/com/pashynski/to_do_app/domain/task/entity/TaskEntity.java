@@ -18,6 +18,10 @@ import java.util.UUID;
 @Data
 @Entity
 @Table(name = "tasks")
+@NamedEntityGraph(
+        name = "Task.withComments",
+        attributeNodes = @NamedAttributeNode("comments")
+)
 public class TaskEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "task_seq_generator")

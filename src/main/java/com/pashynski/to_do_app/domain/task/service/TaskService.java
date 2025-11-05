@@ -6,10 +6,7 @@ import com.pashynski.to_do_app.domain.comment.entity.CommentEntity;
 import com.pashynski.to_do_app.domain.comment.mapper.CommentMapper;
 import com.pashynski.to_do_app.domain.comment.repository.CommentRepository;
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
-import com.pashynski.to_do_app.domain.task.dto.CreateTaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskDto;
-import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
-import com.pashynski.to_do_app.domain.task.dto.UpdateTaskDto;
+import com.pashynski.to_do_app.domain.task.dto.*;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
 import com.pashynski.to_do_app.domain.task.mapper.TaskMapper;
 import com.pashynski.to_do_app.domain.task.repository.TaskRepository;
@@ -78,8 +75,8 @@ public class TaskService {
     }
 
     @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.getPrincipal().getSubject()")
-    public Optional<TaskDto> getTaskById(BigInteger taskId) {
-        return taskRepository.findFirstById(taskId).map(taskMapper::entityToDto);
+    public Optional<TaskWithCommentsDto> getTaskById(BigInteger taskId) {
+        return taskRepository.findFirstById(taskId).map(taskMapper::entityToWithCommentsDto);
     }
 
 
