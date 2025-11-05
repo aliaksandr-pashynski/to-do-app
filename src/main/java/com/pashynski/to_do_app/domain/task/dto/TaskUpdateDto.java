@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDate;
 
-public record UpdateTaskDto(
+public record TaskUpdateDto(
         @NotBlank String name,
         String description,
         TaskPriority priority,

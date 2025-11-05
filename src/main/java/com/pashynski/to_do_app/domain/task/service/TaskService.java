@@ -46,7 +46,7 @@ public class TaskService {
         return taskMapper.entityToDto(saved);
     }
 
-    public TaskDto updateTask(BigInteger taskId, UpdateTaskDto updateDto) {
+    public TaskDto updateTask(BigInteger taskId, TaskUpdateDto updateDto) {
         OidcUser principal = (OidcUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         TaskEntity taskToUpdate = taskRepository.findFirstById(taskId).orElseThrow(TaskNotFoundException::new);
         if (taskToUpdate.getSubjectId().equals(UUID.fromString(principal.getSubject()))) {
