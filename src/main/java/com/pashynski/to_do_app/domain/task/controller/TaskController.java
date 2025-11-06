@@ -49,7 +49,7 @@ public class TaskController {
             Model model,
             @AuthenticationPrincipal OidcUser userDetails
     ) {
-        Pageable pageable = Pageable.ofSize(15).withPage(page - 1);
+        Pageable pageable = Pageable.ofSize(5).withPage(page - 1);
         Page<TaskDto> tasksData = taskService.getAllTasks(userDetails, taskFilters, pageable);
         model.addAttribute("tasksData", tasksData);
         return "task/list_tasks";

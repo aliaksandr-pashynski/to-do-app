@@ -26,6 +26,7 @@ public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
              AND (:#{#filters.createdAtTo == null} = true OR CAST(t.createdAt AS LocalDate) <= :#{#filters.createdAtTo})
              AND (:#{#filters.dueDateFrom == null} = true OR CAST(t.dueDate AS LocalDate) >= :#{#filters.dueDateFrom})
              AND (:#{#filters.dueDateTo == null} = true OR CAST(t.dueDate AS LocalDate) <= :#{#filters.dueDateTo})
+             ORDER BY t.createdAt DESC
             """
     )
     Page<TaskEntity> findAllBySubjectId(UUID subjectId, TaskFiltersDto filters, Pageable pageable);
