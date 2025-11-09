@@ -19,16 +19,16 @@
             <div class="container mt-2">
                 <div class="row text-center text-uppercase fw-bolder border-bottom border-top">
                     <div class="col"><p class="m-2 text-secondary">Not started
-                        <span class="badge text-bg-secondary" th:text="${tasksData.notStarted.size()}"></span>
+                        <span class="badge text-bg-secondary" th:text="${tasksData.notStarted?.size()}"></span>
                     </p></div>
                     <div class="col"><p class="m-2 text-primary">In progress
-                        <span class="badge text-bg-secondary" th:text="${tasksData.inProgress.size()}"></span>
+                        <span class="badge text-bg-secondary" th:text="${tasksData.inProgress?.size()}"></span>
                     </p></div>
                     <div class="col"><p class="m-2 text-danger">Blocked
-                        <span class="badge text-bg-secondary" th:text="${tasksData.blocked.size()}"></span>
+                        <span class="badge text-bg-secondary" th:text="${tasksData.blocked?.size()}"></span>
                     </p></div>
                     <div class="col"><p class="m-2 text-success">Completed
-                        <span class="badge text-bg-secondary" th:text="${tasksData.completed.size()}"></span>
+                        <span class="badge text-bg-secondary" th:text="${tasksData.completed?.size()}"></span>
                     </p></div>
                 </div>
                 <div class="row" style="min-height: 700px;">
