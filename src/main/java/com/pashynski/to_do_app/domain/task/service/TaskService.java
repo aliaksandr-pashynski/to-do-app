@@ -21,9 +21,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigInteger;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -69,9 +68,17 @@ public class TaskService {
         return taskEntities.map(taskMapper::entityToDto);
     }
 
-    public List<TaskDto> getTodayTasks(OidcUser userDetails) {
-        List<TaskEntity> taskEntities = taskRepository.findTasksForToday(UUID.fromString(userDetails.getSubject()));
-        return taskEntities.stream().map(taskMapper::entityToDto).toList();
+    public TaskBoardDto getOnBoardTasks(OidcUser userDetails) {
+        List<TaskEntity> taskEntities = taskRepository.findTasksOnBoard(UUID.fromString(userDetails.getSubject()));
+        Map<String, ArrayList<TaskDto>> groupedTasks = taskEntities.stream().map(taskMapper::entityToDto).collect(Collectors.groupingBy(
+                TaskDto::getStatus,
+                Collectors.toCollection(ArrayList::new)
+        ));
+        return new TaskBoardDto()
+                .setNotStarted(groupedTasks.get("Not started"))
+                .setInProgress(groupedTasks.get("In progress"))
+                .setBlocked(groupedTasks.get("Blocked"))
+                .setCompleted(groupedTasks.get("Completed"));
     }
 
     @PostAuthorize("returnObject.isEmpty() || returnObject.get()?.subjectId == authentication.getPrincipal().getSubject()")
@@ -117,5 +124,13 @@ public class TaskService {
                     String.format("User %s doesn't have permission to add comments to task %s", principal.getSubject(), deleteCommentDto.taskId())
             );
         }
+    }
+
+    public void updateBoardMember(TaskUpdateBoardDto taskUpdateBoardDto) {
+        taskRepository.updateBoardMember(taskUpdateBoardDto.taskId(), taskUpdateBoardDto.isBoardMember());
+    }
+
+    public void updateStatus(TaskUpdateStatusDto taskUpdateStatusDto) {
+        taskRepository.updateStatus(taskUpdateStatusDto.taskId(), taskUpdateStatusDto.taskStatus());
     }
 }

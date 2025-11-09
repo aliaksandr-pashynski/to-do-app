@@ -2,10 +2,12 @@ package com.pashynski.to_do_app.domain.task.repository;
 
 import com.pashynski.to_do_app.domain.task.dto.TaskFiltersDto;
 import com.pashynski.to_do_app.domain.task.entity.TaskEntity;
+import com.pashynski.to_do_app.domain.task.entity.TaskStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -31,13 +33,17 @@ public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
     )
     Page<TaskEntity> findAllBySubjectId(UUID subjectId, TaskFiltersDto filters, Pageable pageable);
 
-    @Query("""
-            SELECT t FROM TaskEntity t
-            WHERE (t.status = 'in_progress' OR t.dueDate = CURRENT_DATE)
-            AND t.subjectId = :subjectId
-            """)
-    List<TaskEntity> findTasksForToday(UUID subjectId);
+    @Query("SELECT t FROM TaskEntity t WHERE t.boardMember = true")
+    List<TaskEntity> findTasksOnBoard(UUID subjectId);
 
     @EntityGraph(value = "Task.withComments", type = EntityGraph.EntityGraphType.FETCH)
     Optional<TaskEntity> findFirstById(BigInteger taskId);
+
+    @Modifying
+    @Query("UPDATE TaskEntity t SET t.boardMember = ?2 WHERE t.id = ?1")
+    int updateBoardMember(BigInteger id, boolean boardMember);
+
+    @Modifying
+    @Query("UPDATE TaskEntity t SET t.status = ?2 WHERE t.id = ?1")
+    int updateStatus(BigInteger id, TaskStatus status);
 }

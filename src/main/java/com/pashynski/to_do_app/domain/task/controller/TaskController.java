@@ -3,6 +3,7 @@ package com.pashynski.to_do_app.domain.task.controller;
 import com.pashynski.to_do_app.domain.error.exception.TaskNotFoundException;
 import com.pashynski.to_do_app.domain.task.dto.*;
 import com.pashynski.to_do_app.domain.task.service.TaskService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -16,7 +17,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.math.BigInteger;
-import java.util.List;
 
 @Controller
 @RequiredArgsConstructor
@@ -55,11 +55,11 @@ public class TaskController {
         return "task/list_tasks";
     }
 
-    @GetMapping("/task/today")
-    public String todayTasks(Model model, @AuthenticationPrincipal OidcUser userDetails) {
-        List<TaskDto> tasksData = taskService.getTodayTasks(userDetails);
-        model.addAttribute("tasksData", tasksData);
-        return "task/today_tasks";
+    @GetMapping("/task/board")
+    public String tasksBoard(Model model, @AuthenticationPrincipal OidcUser userDetails) {
+        TaskBoardDto onBoardTasks = taskService.getOnBoardTasks(userDetails);
+        model.addAttribute("tasksData", onBoardTasks);
+        return "task/board";
     }
 
     @GetMapping("/task/view/{taskId}")
@@ -107,5 +107,22 @@ public class TaskController {
     ) {
         taskService.deleteById(taskDeleteDto.taskId());
         return "redirect:/task/list";
+    }
+
+    @PostMapping("/task/board/update")
+    public String updateBoardMember(
+            HttpServletRequest request,
+            @ModelAttribute TaskUpdateBoardDto taskUpdateBoardDto
+    ) {
+        taskService.updateBoardMember(taskUpdateBoardDto);
+        return "redirect:" + request.getHeader("Referer");
+    }
+
+    @PostMapping("/task/status/update")
+    public String updateStatus(
+            @ModelAttribute TaskUpdateStatusDto taskUpdateStatusDto
+    ) {
+        taskService.updateStatus(taskUpdateStatusDto);
+        return "redirect:/task/board";
     }
 }

@@ -5,8 +5,8 @@
 <div th:fragment="menu_tabs (activeTab)">
     <ul class="fw-bolder nav nav-tabs">
         <li class="nav-item">
-            <a class="nav-link" th:classappend="${activeTab} == 'today_tasks' ? 'active'" th:href="@{/task/today}">Today
-                tasks</a>
+            <a class="nav-link" th:classappend="${activeTab} == 'board' ? 'active'"
+               th:href="@{/task/board}">Board</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" th:classappend="${activeTab} == 'list_tasks' ? 'active'" th:href="@{/task/list}">All

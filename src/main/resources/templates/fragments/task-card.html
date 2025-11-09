@@ -20,6 +20,13 @@
         <div>
             <a th:href="@{/task/view/{id}(id=${task.id})}" class="link-secondary">See details...</a>
         </div>
+        <div th:if="${task.boardMember == false}">
+            <form method="post" th:action="@{/task/board/update}">
+                <input name="taskId" th:value="${task.id}" type="hidden">
+                <input name="isBoardMember" th:value="true" type="hidden">
+                <button class="btn ps-0" type="submit"><i class="bi bi-plus-circle text-primary"> Add to board</i></button>
+            </form>
+        </div>
     </div>
     <div class="card-footer d-flex flex-row justify-content-between align-items-center">
         <div>

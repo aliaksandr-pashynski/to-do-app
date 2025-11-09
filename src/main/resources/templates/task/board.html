@@ -1,0 +1,64 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="/favicon.ico" rel="icon" th:href="@{/favicon.ico}" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Task board</title>
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/public/css/style.css}">
+</head>
+<body>
+<div class="min-vh-100 d-flex flex-column">
+    <div th:replace="~{/fragments/navbar:: navbar}"></div>
+    <div class="flex-grow-1">
+        <div class="container d-flex flex-column">
+            <div th:replace="~{fragments/menu_tabs :: menu_tabs('board')}"></div>
+
+            <div class="container mt-2">
+                <div class="row text-center text-uppercase fw-bolder border-bottom border-top">
+                    <div class="col"><p class="m-2 text-secondary">Not started
+                        <span class="badge text-bg-secondary" th:text="${tasksData.notStarted.size()}"></span>
+                    </p></div>
+                    <div class="col"><p class="m-2 text-primary">In progress
+                        <span class="badge text-bg-secondary" th:text="${tasksData.inProgress.size()}"></span>
+                    </p></div>
+                    <div class="col"><p class="m-2 text-danger">Blocked
+                        <span class="badge text-bg-secondary" th:text="${tasksData.blocked.size()}"></span>
+                    </p></div>
+                    <div class="col"><p class="m-2 text-success">Completed
+                        <span class="badge text-bg-secondary" th:text="${tasksData.completed.size()}"></span>
+                    </p></div>
+                </div>
+                <div class="row" style="min-height: 700px;">
+                    <div class="col border-end">
+                        <th:block th:each="task : ${tasksData.notStarted}">
+                            <div th:replace="~{fragments/board-item :: board-item(task=${task}, borderColor='border-secondary', textColor='text-secondary')}"></div>
+                        </th:block>
+                    </div>
+                    <div class="col border-end">
+                        <th:block th:each="task : ${tasksData.inProgress}">
+                            <div th:replace="~{fragments/board-item :: board-item(task=${task}, borderColor='border-primary', textColor='text-primary')}"></div>
+                        </th:block>
+                    </div>
+                    <div class="col border-end">
+                        <th:block th:each="task : ${tasksData.blocked}">
+                            <div th:replace="~{fragments/board-item :: board-item(task=${task}, borderColor='border-danger', textColor='text-danger')}"></div>
+                        </th:block>
+                    </div>
+                    <div class="col">
+                        <th:block th:each="task : ${tasksData.completed}">
+                            <div th:replace="~{fragments/board-item :: board-item(task=${task}, borderColor='border-success', textColor='text-success')}"></div>
+                        </th:block>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div th:replace="~{/fragments/footer}"></div>
+</div>
+<script th:src="@{/public/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="board-item(task, borderColor, textColor)">
+    <div class="card mt-3 mb-3 border-2" th:classappend="${borderColor}">
+        <div class="card-body">
+            <div class="text-capitalize fw-semibold text-truncate mb-2" style="max-width: 300px;"
+                 th:classappend="${textColor}"
+                 th:text="${task.name}"></div>
+            <div class="mb-2" th:switch="${task.priority}">
+                Priority:
+                <span class="badge text-bg-secondary" th:case="Low">Low</span>
+                <span class="badge text-bg-success" th:case="Medium">Medium</span>
+                <span class="badge text-bg-warning" th:case="High">High</span>
+                <span class="badge text-bg-danger" th:case="Critical">Critical</span>
+            </div>
+        </div>
+        <div class="card-footer d-flex flex-row-reverse">
+            <div class="dropdown">
+                <button aria-expanded="false" class="btn" data-bs-toggle="dropdown" type="button">
+                    <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><h6 class="dropdown-header">Change task status:</h6></li>
+                    <li th:if="${task.status != 'Not started'}">
+                        <form method="post" th:action="@{/task/status/update}">
+                            <input name="taskId" th:value="${task.id}" type="hidden">
+                            <input name="taskStatus" th:value="not_started" type="hidden">
+                            <button class="btn" type="submit">Not Started</button>
+                        </form>
+                    </li>
+                    <li th:if="${task.status != 'In progress'}">
+                        <form method="post" th:action="@{/task/status/update}">
+                            <input name="taskId" th:value="${task.id}" type="hidden">
+                            <input name="taskStatus" th:value="in_progress" type="hidden">
+                            <button class="btn" type="submit">In progress</button>
+                        </form>
+                    </li>
+                    <li th:if="${task.status != 'Blocked'}">
+                        <form method="post" th:action="@{/task/status/update}">
+                            <input name="taskId" th:value="${task.id}" type="hidden">
+                            <input name="taskStatus" th:value="blocked" type="hidden">
+                            <button class="btn" type="submit">Blocked</button>
+                        </form>
+                    </li>
+                    <li th:if="${task.status != 'Completed'}">
+                        <form method="post" th:action="@{/task/status/update}">
+                            <input name="taskId" th:value="${task.id}" type="hidden">
+                            <input name="taskStatus" th:value="completed" type="hidden">
+                            <button class="btn" type="submit">Completed</button>
+                        </form>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="post" th:action="@{/task/board/update}">
+                            <input name="taskId" th:value="${task.id}" type="hidden">
+                            <input name="isBoardMember" th:value="false" type="hidden">
+                            <button class="btn text-danger text-start" type="submit">Remove from board</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

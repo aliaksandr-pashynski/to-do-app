@@ -60,4 +60,7 @@ public class TaskEntity {
 
     @OneToMany(mappedBy = "task", orphanRemoval = true)
     private List<CommentEntity> comments;
+
+    @Column(name = "board_member", nullable = false)
+    private Boolean boardMember = false;
 }

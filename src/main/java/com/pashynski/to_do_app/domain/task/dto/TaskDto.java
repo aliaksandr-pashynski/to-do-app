@@ -19,4 +19,5 @@ public class TaskDto {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     LocalDate dueDate;
     String subjectId;
+    Boolean boardMember;
 }
