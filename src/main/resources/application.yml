@@ -2,6 +2,24 @@ spring:
   application:
     name: to-do-app
 
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 86400 # 1 day
+          public: true
+          no-cache: false
+          no-store: false
+      chain:
+        strategy:
+          content:
+            enabled: true
+            paths: /**
+        compressed: true
+        cache: true
+    thymeleaf:
+      cache: true
+
   security:
     oauth2:
       client:
@@ -29,3 +47,7 @@ server:
     path: /error
   servlet:
     context-path: /todo
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
