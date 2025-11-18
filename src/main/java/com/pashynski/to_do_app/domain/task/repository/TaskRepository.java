@@ -33,7 +33,7 @@ public interface TaskRepository extends JpaRepository<TaskEntity, BigInteger> {
     )
     Page<TaskEntity> findAllBySubjectId(UUID subjectId, TaskFiltersDto filters, Pageable pageable);
 
-    @Query("SELECT t FROM TaskEntity t WHERE t.boardMember = true")
+    @Query("SELECT t FROM TaskEntity t WHERE t.boardMember = true AND t.subjectId = :subjectId")
     List<TaskEntity> findTasksOnBoard(UUID subjectId);
 
     @EntityGraph(value = "Task.withComments", type = EntityGraph.EntityGraphType.FETCH)
