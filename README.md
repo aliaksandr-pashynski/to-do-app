@@ -3,7 +3,7 @@
 A task management application built as a learning project to explore server-side rendering.
 
 🔗 **Live Demo:
-** [https://alex-pash.ddns.net/todo/task/board](https://alex-pash.ddns.net/todo/task/board)
+** [https://alex-pash.ddns.net/todo/welcome](https://alex-pash.ddns.net/todo/welcome)
 
 ## 🚧 Status
 
